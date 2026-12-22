@@ -183,9 +183,9 @@ function vToday() {
 }
 const nameList = m => m.map(i => byId.get(i.id)?.name || "已移除的項目").join("、");
 function cell(sl, t) {
-  const m = peek(day, sl), k = m.reduce((a, i) => a + nu(i).kcal * i.n, 0), o = byId.get((m.find(i => byId.get(i.id)?.ph) || m[0])?.id);
+  const m = peek(day, sl), k = m.reduce((a, i) => a + nu(i).kcal * i.n, 0);
   if (!m.length) return `<button class="cell empty" data-act="slot" data-v="${sl}"><span class="lab">${sl}</span><i>＋</i>約 ${r0(t.kcal * SHARE[sl])} 大卡</button>`;
-  return `<button class="cell" data-act="slot" data-v="${sl}">${o?.ph ? photo(o) : `<span class="ems" aria-hidden="true">${m.slice(0, 3).map(i => byId.get(i.id)?.em || "").join("")}</span>`}<span class="lab">${sl}</span>${m.every(i => i.e) ? `<span class="done">吃了</span>` : ""}<span class="cap"><b>${esc(nameList(m))}</b>${r0(k)} 大卡</span></button>`;
+  return `<button class="cell" data-act="slot" data-v="${sl}"><span class="trio" aria-hidden="true">${m.slice(0, 3).map(i => byId.get(i.id)).filter(Boolean).map(o => `<span>${face(o)}${photo(o)}</span>`).join("")}</span><span class="lab">${sl}</span>${m.every(i => i.e) ? `<span class="done">吃了</span>` : ""}<span class="cap"><b>${esc(nameList(m))}</b>${r0(k)} 大卡</span></button>`;
 }
 /* what this person usually eats at this meal, from the last 30 days */
 function usual(sl) {
