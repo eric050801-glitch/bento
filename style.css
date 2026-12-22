@@ -72,3 +72,25 @@ svg.chart{width:100%;height:220px;display:block}svg.chart text{font-size:13px;fi
 @media print{#nav,#timers{display:none}}
 img[data-p]{opacity:0;transition:opacity .2s}img[data-p][src]{opacity:1}
 @media(prefers-reduced-motion:reduce){img[data-p]{transition:none}}
+
+/* plain foods */
+.pic.food{background:light-dark(#eaf3e2,#24443a)}.em{white-space:nowrap;font:normal 58px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.hero .em{font-size:120px}.hero.food{aspect-ratio:2/1}.item .em,.line .em{font-size:32px}.slot .em{font-size:34px}
+.pic u{position:absolute;top:8px;inset-inline-end:8px;background:#2f7d3b;color:#fff;font:700 13px/1 "Noto Sans TC",sans-serif;text-decoration:none;border-radius:99px;padding:6px 10px}
+.ems{position:absolute;inset:0 0 40px;display:grid;grid-auto-flow:column;place-content:center;gap:2px;font:40px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* today */
+.split{display:flex;gap:3px;height:10px;margin:14px 0 8px;border-radius:9px;background:#16302a26;overflow:hidden}.split i{display:block;background:#16302a}.split i+i{background:#16302a80}.head .sub b{color:#16302a}
+.link{color:inherit;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;padding:0}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:min(40vw,190px);gap:12px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}.shelf>*{scroll-snap-align:start}
+.line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;min-height:60px}.line>.dish{width:52px;flex:none}.line .pic{aspect-ratio:1;border-radius:12px;font-size:12px;overflow:hidden}.line .t{text-align:start;padding:0;line-height:1.4}.line .t b{display:block}.line .t .sub{display:block;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.plus{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tomato);color:var(--onTomato);font-size:22px;line-height:1}.row.tight{gap:4px 12px}.good{color:var(--leaf)}
+/* filters */
+.find{display:flex;gap:8px;margin-top:12px}.find input:not([type=checkbox]){background:#fff;color:#16302a;border-color:#16302a;flex:1}.find .btn{flex:none}
+.seg{display:flex;background:var(--panel);border-radius:99px;padding:4px;margin-bottom:8px}.seg .chip{flex:1;padding:0 6px}.seg .chip[aria-pressed=false]{background:none}
+.chip small{margin-inline-start:6px;opacity:.7;font-size:13px}.chip.tag{background:light-dark(#dfeedd,#2b5144);font-size:14px}.chips.on{align-items:center}.chip.dark{background:#16302a;color:#fff;font-weight:700}a.chip{color:inherit;text-decoration:none;display:inline-flex;align-items:center}
+section .chips+h3,section .seg+h3,.half .chips+h3,.half details+h3{margin-top:18px}.half .in>h3{margin:18px 0 4px}
+details{border-top:1px solid var(--line);margin-top:14px}summary{font:400 18px/1.2 Huninn,"Noto Sans TC",sans-serif;min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none}summary::after{content:"＋";margin-inline-start:auto;color:var(--sub)}details[open] summary::after{content:"－"}summary::-webkit-details-marker{display:none}
+.foot{position:sticky;bottom:0;display:flex;gap:10px;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px;border-top:1px solid var(--line)}dialog.tall{height:88dvh}dialog.tall .in{padding-bottom:0}
+ul.ways{list-style:none;margin:8px 0 0;padding:0}.ways li{display:grid;grid-template-columns:72px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}.ways b{color:var(--tomato);font-weight:700}
+.plate{margin-top:8px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.four .btn{padding:0 4px}
+details:first-child{border-top:0;margin-top:0}summary{gap:10px}summary .sub{font-family:"Noto Sans TC",sans-serif}details h3{margin-top:12px}
+.slot .em{font-size:26px}.line .em,.item .em{letter-spacing:-6px}
