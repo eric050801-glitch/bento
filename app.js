@@ -411,7 +411,7 @@ function vFridge() {
 let view = { id: null, sv: 1 };
 const addRow = (o, slot) => `<p class="sub">加到</p><div class="four">${SLOTS.map(s => `<button class="btn ${s === slot ? "" : "plain"}" data-act="addto" data-v="${s}" aria-label="加到${s}">${s}</button>`).join("")}</div>
   <div class="row" style="margin-top:6px"><button data-act="fav">${L().fav.includes(o.id) ? "★ 已收藏" : "☆ 收藏"}</button><button data-act="ban" data-id="${o.id}">${L().ban.includes(o.id) ? "恢復推薦" : "不要推薦"}</button></div>`;
-const credit = o => o.ph ? `<p class="credit">${o.ph.o ? `示意照，照片是「${esc(o.ph.o)}」` : o.ph.s ? "同類食物示意照" : o.k === "f" ? "照片" : "同名料理照片"}：<a href="${esc(o.ph.u)}" target="_blank" rel="noopener">${esc(o.ph.a || "作者見原始頁")}</a>，${esc(o.ph.l)}，已縮圖</p>` : "";
+const credit = o => o.ph ? `<p class="credit">${o.ph.o ? `示意照，照片是「${esc(o.ph.o)}」` : o.ph.s === 2 ? "主要食材的照片" : o.ph.s ? "同類食物示意照" : o.k === "f" ? "照片" : "同名料理照片"}：<a href="${esc(o.ph.u)}" target="_blank" rel="noopener">${esc(o.ph.a || "作者見原始頁")}</a>，${esc(o.ph.l)}，已縮圖</p>` : "";
 function sFood(o, n) {
   view = { id: o.id, sv: n || 1 }; const x = view.sv, u = o.nu, slot = Q.to || (o.meal.includes(nowSlot()) ? nowSlot() : o.meal[0]), st = seasonText(o.ik), on = fresh(o, months()).length;
   const use = R.filter(r => isMine(r) && r.ingredients.some(i => i.k === o.ik)).sort((a, b) => a.e - b.e || a.time - b.time).slice(0, 6), f = (v, un, d) => `${d ? r1(v * x) : r0(v * x)} ${un}`;
