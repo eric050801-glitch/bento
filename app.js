@@ -48,7 +48,7 @@ function loadLocal() {
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k.startsWith(LS)) S.docs[k.slice(LS.length)] = JSON.parse(localStorage.getItem(k));
+      if (k.startsWith(LS)) try { S.docs[k.slice(LS.length)] = JSON.parse(localStorage.getItem(k)); } catch { }
     }
   } catch { }
 }
@@ -105,10 +105,12 @@ function target() {
     if (cut && tdee - cut < floor) t.note = `照這個速度會低於 ${r0(floor)} 大卡，已停在這個下限；想更快請增加活動量。`;
     else if (cut && cut < (p.pace ?? .5) * 1100 - 1) t.note = `這個速度要少吃的量超過每天消耗的四分之一，已改成較溫和的 ${r0(t.kcal)} 大卡，實際約每週少 ${r1((tdee - t.kcal) / 1100)} 公斤。`;
     t.p = Math.round(1.6 * Math.min(p.w, 24 * (p.h / 100) ** 2));
-    if (cut && p.goal && p.goal < p.w) t.weeks = Math.ceil((p.w - p.goal) * 7700 / ((tdee - t.kcal) * 7));
-    if (p.goal && p.goal / (p.h / 100) ** 2 < 18.5) t.note = "目標體重換算 BMI 低於 18.5，會過輕，建議調高。";
+    if (p.goal && p.goal / (p.h / 100) ** 2 < 18.5 && !t.note) t.note = "目標體重換算 BMI 低於 18.5，會過輕，建議調高。";
   }
   if (p.own) t.kcal = p.own;
+  if (t.set && p.goal && p.goal < p.w && t.tdee > t.kcal && !(p.age < 18 || p.preg || t.bmi < 18.5)) {
+    t.weeks = Math.ceil((p.w - p.goal) * 7700 / ((t.tdee - t.kcal) * 7));
+  }
   t.f = Math.round(t.kcal * .28 / 9); t.c = Math.max(0, Math.round((t.kcal - t.p * 4 - t.f * 9) / 4)); t.fib = 25; t.na = 2400;
   return t;
 }
@@ -138,7 +140,7 @@ const card = o => { const s = fresh(o, months()); return `<button class="dish" d
 function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
 const chip = (act, val, on, txt, more = "") => `<button class="chip" data-act="${act}" data-v="${esc(val)}" aria-pressed="${!!on}" ${more}>${txt}</button>`;
 function bar(name, v, t, unit, kind) {
-  const q = v / t, cls = kind === "min" ? (q >= .9 ? "good" : "") : (q > (kind === "soft" ? 1.25 : 1.05) ? "over" : "");
+  const q = t > 0 ? v / t : v > 0 ? 1 : 0, cls = kind === "min" ? (q >= .9 ? "good" : "") : (q > (kind === "soft" ? 1.25 : 1.05) ? "over" : "");
   return `<div class="bar ${cls}"><span>${name}<b>${r0(v)} / ${r0(t)} ${unit}</b></span><div><i style="width:${Math.min(100, q * 100)}%"></i></div></div>`;
 }
 
@@ -349,7 +351,7 @@ function other(o, n, sl, not, way, f) {
 function nowSlot() { const h = new Date().getHours(); return h < 10 ? "早餐" : h < 14 ? "午餐" : h < 16 ? "點心" : "晚餐"; }
 const rules = () => JSON.stringify([day, P().tools, P().avoid, P().no, P().season, L().ban]);
 const room = () => Math.max(0, target().kcal - sum(day).kcal);
-const picks = () => { const left = room(), cap = F.cap && left >= 150 ? left : 0; return slotPool(F.slot, F.way).filter(o => match(o, F) && (!cap || o.nu.kcal <= cap)); };
+const picks = () => { const left = room(), cap = F.mode === "one" && F.cap && left >= 150 ? left : 0; return slotPool(F.slot, F.way).filter(o => match(o, F) && (!cap || o.nu.kcal <= cap)); };
 function vPick() {
   if (F.res && F.key !== rules()) F.res = null;
   F.slot ||= nowSlot(); const left = room(), n = picks().length, res = (F.res || []).map(i => ({ o: byId.get(i.id), n: i.n })).filter(i => i.o), k = res.reduce((a, i) => a + i.o.nu.kcal * i.n, 0), pr = res.reduce((a, i) => a + (i.o.nu.p || 0) * i.n, 0), hero = res.find(i => i.o.ph)?.o || res[0]?.o;
@@ -386,14 +388,18 @@ function found() {
 const listHtml = a => a.slice(0, Q.n).map(card).join("") || `<p>沒有符合的。${chosen(Q).length ? "拿掉一個條件試試。" : "換個關鍵字試試，例如食材名。"}</p>`;
 const more = a => a.length > Q.n ? `<p style="text-align:center;padding:20px"><button class="btn plain" data-act="more">再看 40 個</button></p>` : "";
 const SHORT = [["eff", "0", "直接吃"], ["time", 15, "15 分內"], ["minp", 20, "高蛋白"], ["is", "season", "當季"], ["is", "fav", "收藏"]];
+const cntHtml = a => {
+  const hid = Q.all ? 0 : ALL.filter(o => !isMine(o) && match(o, Q)).length;
+  return `找到 ${a.length.toLocaleString()} 個${hid ? `，另有 ${r0(hid)} 個你不吃或沒有器具做 <button class="link" data-act="showall">也顯示</button>` : Q.all ? ` <button class="link" data-act="showall">藏起我不吃的</button>` : ""}`;
+};
 function vRecipes() {
-  const a = found(), hid = Q.all ? 0 : ALL.filter(o => !isMine(o) && match(o, Q)).length, c = chosen(Q).length;
+  const a = found(), c = chosen(Q).length;
   return `<header class="head"><div class="wrap"><h1>${Q.to ? `挑${Q.to}` : "找食物"}</h1><p class="sub">${D.length} 種單品，${R.length.toLocaleString()} 道料理，${X.length} 種外食</p>
   <div class="find"><input id="q" type="search" value="${esc(Q.q)}" aria-label="找食物" placeholder="水煮蛋、紅蘿蔔、雞胸 泰式"><button class="btn dark" data-act="filter" data-f="Q">篩選${c ? `（${c}）` : ""}</button></div></div></header><div class="wrap">
   <section style="padding-top:14px"><div class="seg" role="group" aria-label="類型">${Object.entries(KIND).map(([k, v]) => chip("q-kind", k, Q.kind === k, v)).join("")}</div>
   ${Q.kind === "f" ? `<div class="chips">${GROUPS.map(g => chip("flip", g, Q.group.includes(g), g, `data-f="Q" data-k="group"`)).join("")}</div>` : ""}
   <div class="chips">${SHORT.filter(([k]) => Q.kind !== "x" || ["minp", "is"].includes(k)).map(([k, v, t]) => chip("flip", v, ONE[k] ? Q[k] === v : Q[k].includes(v), t, `data-f="Q" data-k="${k}"`)).join("")}<a class="chip" href="#fridge">冰箱有什麼</a></div>${tags(Q, "Q", ([k, v]) => k === "group" && Q.kind === "f" || SHORT.some(s => s[0] === k && s[1] === v))}</section>
-  <p class="sub" id="cnt">找到 ${a.length.toLocaleString()} 個${hid ? `，另有 ${r0(hid)} 個你不吃或沒有器具做 <button class="link" data-act="showall">也顯示</button>` : Q.all ? ` <button class="link" data-act="showall">藏起我不吃的</button>` : ""}</p><div class="grid" id="list" style="margin-top:10px">${listHtml(a)}</div><div id="more">${more(a)}</div></div>`;
+  <p class="sub" id="cnt">${cntHtml(a)}</p><div class="grid" id="list" style="margin-top:10px">${listHtml(a)}</div><div id="more">${more(a)}</div></div>`;
 }
 /* what can I make with what I have; seasonings and aromatics are assumed to be at home */
 const HOME = new Set(["garlic", "ginger", "scallion", "chili", "cilantro", "parsley", "lemon_juice", "fresh_herb", "water"]);
@@ -483,7 +489,7 @@ function profileForm(title) {
 }
 function chart() {
   const w = Object.entries(L().weights).sort(), g = P().goal; if (w.length < 2) return `<p class="sub" style="margin-top:10px">記錄兩次以上就會畫出趨勢。</p>`;
-  const W = 640, H = 220, xs = w.map(a => +parse(a[0])), ys = w.map(a => a[1]), lo = Math.min(...ys, g || 1e9) - .5, hi = Math.max(...ys) + .5, X0 = 44, x = v => X0 + (v - xs[0]) / (xs.at(-1) - xs[0]) * (W - X0 - 60), y = v => 14 + (hi - v) / (hi - lo) * (H - 44);
+  const W = 640, H = 220, xs = w.map(a => +parse(a[0])), ys = w.map(a => a[1]), lo = Math.min(...ys, g || 1e9) - .5, hi = Math.max(...ys, g || -1e9) + .5, X0 = 44, x = v => X0 + (v - xs[0]) / (xs.at(-1) - xs[0]) * (W - X0 - 60), y = v => 14 + (hi - v) / (hi - lo) * (H - 44);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="體重趨勢，從 ${ys[0]} 到 ${ys.at(-1)} 公斤"><text x="0" y="${y(hi - .5) + 4}">${r1(hi - .5)}</text><text x="0" y="${y(lo + .5) + 4}">${r1(lo + .5)}</text>${g ? `<line x1="${X0}" x2="${W - 60}" y1="${y(g)}" y2="${y(g)}" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="5 5"/><text x="${W - 54}" y="${y(g) + 4}">目標</text>` : ""}<polyline fill="none" stroke="var(--tomato)" stroke-width="3.5" stroke-linejoin="round" points="${w.map((a, i) => x(xs[i]) + "," + y(a[1])).join(" ")}"/><circle cx="${x(xs.at(-1))}" cy="${y(ys.at(-1))}" r="6" fill="var(--tomato)"/><text x="${x(xs.at(-1)) + 10}" y="${y(ys.at(-1)) - 8}" style="font-weight:700;fill:var(--ink)">${ys.at(-1)}</text><text x="${X0}" y="${H - 4}">${dayName(w[0][0])}</text><text x="${W - 60}" y="${H - 4}" text-anchor="end">${dayName(w.at(-1)[0])}</text></svg>`;
 }
 function vMe() {
@@ -518,12 +524,13 @@ sheet.addEventListener("close", () => render());
 
 const timers = []; let ac;
 function beep() { try { [0, .35, .7].forEach(t => { const o = ac.createOscillator(), g = ac.createGain(); o.connect(g).connect(ac.destination); o.frequency.value = 880; g.gain.value = .2; o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .2); }); navigator.vibrate?.([300, 150, 300]); } catch { } }
-setInterval(() => {
+function drawTimers() {
   const txt = timers.map(t => { const s = Math.ceil((t.end - Date.now()) / 1000); if (s <= 0 && !t.rang) { t.rang = 1; beep(); } return `${t.name} ${s > 0 ? `${Math.floor(s / 60)}:${pad(s % 60)}` : "時間到"} ✕`; });
   while (timerBox.children.length > timers.length) timerBox.lastChild.remove();
   txt.forEach((x, i) => { let b = timerBox.children[i]; if (!b) { b = document.createElement("button"); b.dataset.act = "stop"; b.dataset.n = i; timerBox.append(b); } b.className = "tm" + (timers[i].rang ? " ring" : ""); if (b.textContent !== x) b.textContent = x; });
   const host = sheet.open ? sheet : document.body; if (timerBox.parentNode !== host) host.append(timerBox);
-}, 500);
+}
+setInterval(drawTimers, 500);
 
 const addAll = (its, sl) => { const ok = its.filter(i => byId.has(i.id) && isMine(byId.get(i.id))); for (const i of ok) add(i.id, sl, day, i.n); const no = its.filter(i => !ok.includes(i)); if (no.length) toast(`沒加入你不吃或不能做的：${nameList(no)}`); sSlot(sl); };
 const toggle = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
@@ -553,14 +560,14 @@ const ACT = {
   pswap: e => { const i = F.res[e.dataset.n], o = byId.get(i.id), x = other(o, i.n, F.slot, new Set(F.res.map(r => r.id)), F.way === "any" ? "cook" : F.way, F); if (!x) return toast("找不到差不多的可以換"); F.res[e.dataset.n] = { id: x.o.id, n: x.n }; render(); }, pdel: e => { F.res.splice(e.dataset.n, 1); render(); },
   "q-kind": e => { Q.kind = e.dataset.v; for (const k in FACET) if (FACET[k].k && Q.kind && FACET[k].k !== Q.kind) Q[k] = []; Q.n = 40; render(); }, more: () => { Q.n += 40; render(); },
   addto: e => { add(view.id, e.dataset.v, day, byId.get(view.id).k === "f" ? view.sv : 1); toast(`加到${dayName(day)}${e.dataset.v}`); const to = Q.to; sheet.close(); if (to) go("today"); }, fav: () => { L().fav = toggle(L().fav, view.id); save("lists"); sDish(view.id, view.sv); }, sv: e => sDish(view.id, Math.min(12, Math.max(Math.abs(e.dataset.v), view.sv + +e.dataset.v))),
-  timer: e => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); timers.push({ name: /^\d+$/.test(e.dataset.n) ? `步驟 ${e.dataset.n}` : e.dataset.n, end: Date.now() + e.dataset.v * 60000 }); }, stop: e => timers.splice(e.dataset.n, 1),
+  timer: e => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); timers.push({ name: /^\d+$/.test(e.dataset.n) ? `步驟 ${e.dataset.n}` : e.dataset.n, end: Date.now() + e.dataset.v * 60000 }); drawTimers(); }, stop: e => { timers.splice(e.dataset.n, 1); drawTimers(); },
   got: e => { const g = L().got; e.checked ? g[e.dataset.v] = 1 : delete g[e.dataset.v]; save("lists"); },
   copyshop: () => copy(shopping(weekDays()).map(([c, a]) => `【${c}】\n` + a.map(i => `□ ${i.zh} ${i.q}`).join("\n")).join("\n\n"), "購物清單已複製"),
   "m-tool": e => { P().tools = toggle(P().tools, e.dataset.v); save("profile"); render(); }, "m-no": e => { P().no = toggle(P().no, e.dataset.v); save("profile"); render(); }, "m-av": e => { P().avoid = toggle(P().avoid, e.dataset.v); save("profile"); render(); },
   export: () => copy(JSON.stringify(S.docs), "備份已複製，貼到記事本存起來"), import: () => half(`<h2>貼上備份</h2><p class="sub">會覆蓋目前的資料。</p><form id="iform"><label>備份內容<input id="itext" required></label><button class="btn" style="margin-top:12px">還原</button></form>`)
 };
 const snap = (ds, sls) => ds.flatMap(d => sls.map(sl => [d, sl, JSON.stringify(peek(d, sl))]));
-function undo(o, t = "已清空，按這裡復原") { undo.o = o.map(([d, sl, was]) => [d, sl, was, JSON.stringify(peek(d, sl))]); $("#undo")?.remove(); const b = document.createElement("button"); b.id = "undo"; b.className = "tm"; b.dataset.act = "undo"; b.textContent = t; b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9"; document.body.append(b); setTimeout(() => b.remove(), 7000); }
+function undo(o, t = "已清空，按這裡復原") { undo.o = o.map(([d, sl, was]) => [d, sl, was, JSON.stringify(peek(d, sl))]); $("#undo")?.remove(); const b = document.createElement("button"); b.id = "undo"; b.className = "tm"; b.dataset.act = "undo"; b.textContent = t; document.body.append(b); setTimeout(() => b.remove(), 7000); }
 async function copy(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg); } catch { half(`<h2>請手動複製</h2><textarea style="width:100%;height:50vh" readonly>${esc(t)}</textarea>`); } }
 document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b && !/^(INPUT|SELECT)$/.test(b.tagName)) ACT[b.dataset.act]?.(b); });
 document.addEventListener("change", e => {
@@ -573,22 +580,43 @@ document.addEventListener("change", e => {
 const wait = f => { clearTimeout(render.t); render.t = setTimeout(f, 140); };
 document.addEventListener("input", e => {
   const t = e.target;
-  if (t.id === "q") { Q.q = t.value; Q.n = 40; wait(() => { const a = found(); $("#cnt").textContent = `找到 ${a.length.toLocaleString()} 個`; $("#list").innerHTML = listHtml(a); $("#more").innerHTML = more(a); }); }
+  if (t.id === "q") { Q.q = t.value; Q.n = 40; wait(() => { if (!$("#cnt")) return; const a = found(); $("#cnt").innerHTML = cntHtml(a); $("#list").innerHTML = listHtml(a); $("#more").innerHTML = more(a); }); }
   if (t.id === "sq") wait(() => { const r = $("#sres"); if (r) r.innerHTML = t.value.trim() ? quick(t.value).map(o => line(o, t.dataset.v)).join("") || `<p class="sub" style="padding:10px 0">找不到「${esc(t.value)}」，可以按下面的「輸入熱量」自己填。</p>` : ""; });
-  if (t.id === "fq") { fq = t.value; wait(() => { render(true); const n = $("#fq"); n.focus({ preventScroll: true }); n.setSelectionRange(fq.length, fq.length); }); }
+  if (t.id === "fq") {
+    fq = t.value;
+    wait(() => {
+      const box = $("#fkeys"); if (!box) return;
+      const have = L().have || [], set = new Set(have), used = {};
+      for (const r of R) for (const k of real(r)) used[k] = (used[k] || 0) + 1;
+      const keys = Object.keys(used).sort((a, b) => used[b] - used[a]);
+      const hit = fq ? keys.filter(k => ING[k][0].toLowerCase().includes(fq.toLowerCase())) : keys.filter(k => !set.has(k)).slice(0, have.length ? 10 : 24);
+      box.innerHTML = hit.slice(0, 24).map(k => chip("have", k, set.has(k), esc(ING[k][0]))).join("") || `<p class="sub">沒有這個食材。</p>`;
+    });
+  }
 });
 document.addEventListener("toggle", e => { if (e.target.matches?.("details[data-k]")) openMore[e.target.dataset.k] = e.target.open; }, true);
 document.addEventListener("submit", e => {
   e.preventDefault(); const v = id => $("#" + id).value === "" ? null : +$("#" + id).value;
   if (e.target.id === "cform") { const c = { id: "u" + Date.now().toString(36), k: "u", name: $("#cname").value.trim(), meal: SLOTS, nu: { kcal: v("ckcal"), p: v("cp"), f: v("cf"), c: v("cc") } }; L().custom.unshift(c); byId.set(c.id, c); save("lists"); add(c.id, e.target.dataset.v); sheet.close(); }
   if (e.target.id === "wform") { L().weights[iso(new Date())] = v("wt"); P().w = v("wt"); save("lists"); save("profile"); toast("記下來了"); render(); }
-  if (e.target.id === "iform") try { const d = JSON.parse($("#itext").value); if (!d.profile?.v || !d.lists?.v) throw 0; for (const n in d) { S.docs[n] = d[n]; save(n); } boot2(); sheet.close(); toast("已還原"); } catch { toast("這不是有效的備份內容"); }
+  if (e.target.id === "iform") try {
+    const d = JSON.parse($("#itext").value);
+    if (!d || typeof d !== "object" || !d.profile?.v || !d.lists?.v) throw 0;
+    const entries = Object.entries(d).filter(([k]) => k === "profile" || k === "lists" || /^m-\d{4}-\d{2}$/.test(k));
+    if (entries.some(([, v]) => !v || typeof v !== "object" || !v.v || typeof v.v !== "object")) throw 0;
+    for (const k of Object.keys(S.docs)) { delete S.docs[k]; try { localStorage.removeItem(LS + k); } catch { } }
+    for (const [n, val] of entries) {
+      S.docs[n] = { u: val.u || 0, v: blank[n] ? { ...blank[n](), ...val.v } : { days: {}, ...val.v } };
+      save(n);
+    }
+    boot2(); sheet.close(); toast("已還原");
+  } catch { toast("這不是有效的備份內容"); }
 });
 addEventListener("hashchange", route);
 let opened = iso(new Date()); /* an app left open overnight moves on to the new day */
-document.addEventListener("visibilitychange", () => { const t = iso(new Date()); if (document.visibilityState !== "visible" || t === opened) return; if (day === opened) day = t; if (week === opened) week = t; opened = t; if (!sheet.open) render(); });
-document.addEventListener("claude:export", e => { if (cur === "recipes") e.detail.setRows("#list", found().map(o => ({ 菜名: o.name, 類別: o.cuisine || o.place, 大卡: o.nu.kcal, "蛋白質 g": o.nu.p ?? "未標示" }))); });
-function boot2() { for (const c of L().custom) byId.set(c.id, c); }
+document.addEventListener("visibilitychange", () => { const t = iso(new Date()); if (document.visibilityState !== "visible" || t === opened || sheet.open) return; if (day === opened) day = t; if (week === opened) week = t; opened = t; render(); });
+document.addEventListener("claude:export", e => { if (cur === "recipes") e.detail.setRows("#list", found().map(o => ({ 菜名: o.name, 類別: o.group || o.cuisine || o.place, 大卡: o.nu.kcal, "蛋白質 g": o.nu.p ?? "未標示" }))); });
+function boot2() { for (const [k, v] of byId) if (v.k === "u") byId.delete(k); for (const c of L().custom || []) byId.set(c.id, c); }
 (async () => {
   loadLocal();
   try {
@@ -601,5 +629,5 @@ function boot2() { for (const c of L().custom) byId.set(c.id, c); }
   X.forEach(o => { o.k = "x"; o.e = 0; o.find = [o.name, o.place].join(" ").toLowerCase(); });
   ALL = [...D, ...R, ...X]; ALL.forEach(o => byId.set(o.id, o)); boot2();
   const h = location.hash.slice(1); if (VIEWS[h]) cur = h; render(false); connect();
-  if ("serviceWorker" in navigator && !window.claude && isSecureContext && !/^(localhost|127\.)/.test(location.hostname)) { const sw = navigator.serviceWorker, had = sw.controller; sw.register("sw.js").catch(() => { }); if (had) sw.addEventListener("controllerchange", () => { if ($("#fresh")) return; const b = document.createElement("button"); b.id = "fresh"; b.className = "tm"; b.dataset.act = "reload"; b.textContent = "有新版，按這裡更新"; b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));z-index:9"; document.body.append(b); }); }
+  if ("serviceWorker" in navigator && !window.claude && isSecureContext && !/^(localhost|127\.)/.test(location.hostname)) { const sw = navigator.serviceWorker, had = sw.controller; sw.register("sw.js").catch(() => { }); if (had) sw.addEventListener("controllerchange", () => { if ($("#fresh")) return; const b = document.createElement("button"); b.id = "fresh"; b.className = "tm"; b.dataset.act = "reload"; b.textContent = "有新版，按這裡更新"; document.body.append(b); }); }
 })();
