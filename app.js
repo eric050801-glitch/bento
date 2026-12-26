@@ -236,6 +236,7 @@ const FACET = { /* inside a group any choice counts; between groups all must hol
 const ONE = { time: { t: "總時間", o: [[10, "10 分內"], [15, "15 分內"], [30, "30 分內"]], ok: (o, v) => o.k === "x" || o.time <= v }, max: { t: "熱量上限（一份）", o: [[100, "100 大卡內"], [200, "200 大卡內"], [400, "400 大卡內"], [600, "600 大卡內"]], ok: (o, v) => o.nu.kcal <= v }, mink: { t: "熱量下限（放縱餐）", o: [[600, "600 大卡以上"], [800, "800 大卡以上"], [1000, "1,000 大卡以上"]], ok: (o, v) => o.nu.kcal >= v }, minp: { t: "蛋白質（一份）", o: [[10, "10 g 以上"], [20, "20 g 以上"], [30, "30 g 以上"]], ok: (o, v) => o.nu.p >= v } };
 const SORT = { "": "推薦（簡單、當季優先）", kcal: "熱量低到高", kcald: "熱量高到低", p: "蛋白質比例高到低", time: "時間短到長" };
 function match(o, f) {
+  if (o.cheat && o.place === "放縱餐" && !f.is.includes("cheat") && !f.place.includes("放縱餐")) return false;
   if (f.kind && o.k !== f.kind) return false;
   if (o.k === "f" && (f.time || f.tool.length)) { if (!o.ways.some(w => (!w.tool || f.all || P().tools.includes(w.tool)) && (!f.time || w.time <= f.time) && (!f.tool.length || f.tool.includes(w.tool)))) return false; }
   for (const k in FACET) { const v = f[k], c = FACET[k]; if (!v.length) continue; if (c.and ? !v.every(x => c.has(o, x)) : !v.some(x => c.has(o, x))) return false; }
@@ -444,7 +445,7 @@ function sDish(id, sv) {
   <section><h2>作法</h2><p class="sub">會用到：${o.tools.map(t => TOOLS[t]).join("、") || "不用電器"}。步驟以 ${o.servings} 份寫的，改份數時請自行調整鍋子大小與時間。</p><ol class="steps">${o.steps.map((s, n) => `<li><div>${esc(s.t)}${s.min ? `<br><button class="tbtn" data-act="timer" data-v="${s.min}" data-n="${n + 1}">計時 ${s.min} 分鐘</button>` : ""}</div></li>`).join("")}</ol></section>
   <section><h2>帶便當</h2><p>${o.bento.ok ? `可以，冷藏最多 ${o.bento.days} 天。${esc(o.bento.reheat)}` : "不適合，現做現吃比較好。"}</p></section>
   ${o.tips ? `<section><h2>訣竅</h2><p>${esc(o.tips)}</p></section>` : ""}${o.swaps?.length ? `<section><h2>替換</h2><ul>${o.swaps.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}<p class="sub" style="margin-top:18px">營養由食材克數計算，是估計值，實際會因品牌與份量不同。</p>`
-      : o.k === "x" ? `<section>${o.warn ? `<p class="warn">熱量偏高，建議換個點法。${esc(o.tip)}</p>` : ""}<p class="sub" style="margin-top:12px">${{ official: "熱量來自官方標示", ref: "熱量來自公開整理的資料", est: "查不到標示，這是依典型份量估算" }[o.conf]}${o.src ? `：<a href="${esc(o.src)}" target="_blank" rel="noopener">來源</a>` : ""}</p></section>` : ""}</div>`);
+      : o.k === "x" ? `${o.ingredients?.length ? `<section><h2>食材</h2><ul class="ing">${o.ingredients.map(i => `<li><b>${esc(i.n)}</b><span>${esc(i.g)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ""}</li>`).join("")}</ul></section>` : ""}${o.steps?.length ? `<section><h2>作法</h2><ol class="steps">${o.steps.map((s, n) => `<li><div>${esc(typeof s === "string" ? s : s.t)}${s.min ? `<br><button class="tbtn" data-act="timer" data-v="${s.min}" data-n="${n + 1}">計時 ${s.min} 分鐘</button>` : ""}</div></li>`).join("")}</ol></section>` : ""}<section>${o.warn ? `<p class="warn">${o.cheat ? "放縱餐／高熱量料理。" : "熱量偏高，建議換個點法。"}${esc(o.tip)}</p>` : o.tip ? `<p>${esc(o.tip)}</p>` : ""}<p class="sub" style="margin-top:12px">${{ official: "熱量來自官方標示", ref: "熱量來自公開整理的資料", est: "查不到標示，這是依典型份量估算" }[o.conf]}${o.src ? `：<a href="${esc(o.src)}" target="_blank" rel="noopener">來源</a>` : ""}</p></section>` : ""}</div>`);
 }
 
 /* ---------- week ---------- */
