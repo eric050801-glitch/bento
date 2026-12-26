@@ -220,10 +220,10 @@ function add(id, sl, d = day, n = 1, l = 0) { meals(d, sl).push({ id, n, e: 0, .
 /* ---------- one filter for browsing, random picks and planning ---------- */
 const GROUPS = ["蛋", "奶與乳製品", "豆製品", "水果", "蔬菜", "根莖主食", "全穀", "堅果種子", "肉", "海鮮", "飲品"];
 const EFF = ["直接吃", "簡單", "一般", "費工"], KIND = { "": "全部", f: "單品", r: "料理", x: "外食" };
-const blankQ = () => ({ q: "", kind: "", meal: [], group: [], eff: [], is: [], tool: [], cu: [], place: [], time: 0, max: 0, minp: 0, sort: "" });
+const blankQ = () => ({ q: "", kind: "", meal: [], group: [], eff: [], is: [], tool: [], cu: [], place: [], time: 0, max: 0, mink: 0, minp: 0, sort: "" });
 const Q = Object.assign(blankQ(), { n: 40, to: null, all: false }), F = Object.assign(blankQ(), { slot: null, way: "any", cap: true, mode: "plate", res: null });
 const uniq = a => [...new Set(a)], toolsOf = o => o.k === "r" ? o.tools : o.k === "f" ? uniq(o.ways.map(w => w.tool).filter(Boolean)) : [];
-const IS = { season: ["當季", o => fresh(o, months()).length], fav: ["收藏", o => L().fav.includes(o.id)], bento: ["適合帶便當", o => o.k === "r" ? o.bento.ok : o.k === "f" && o.carry], veg: ["無肉無海鮮", o => o.k !== "x" && !o.x?.length] };
+const IS = { season: ["當季", o => fresh(o, months()).length], fav: ["收藏", o => L().fav.includes(o.id)], bento: ["適合帶便當", o => o.k === "r" ? o.bento.ok : o.k === "f" && o.carry], veg: ["無肉無海鮮", o => o.k !== "x" && !o.x?.length], cheat: ["放縱餐", o => !!(o.cheat || o.warn || o.nu?.kcal >= 700)] };
 const FACET = { /* inside a group any choice counts; between groups all must hold; "is" needs every choice */
   meal: { t: "哪一餐", o: () => SLOTS.map(s => [s, s]), has: (o, v) => o.meal.includes(v) },
   group: { t: "食物分類（單品）", k: "f", o: () => GROUPS.map(g => [g, g]), has: (o, v) => o.group === v },
@@ -233,8 +233,8 @@ const FACET = { /* inside a group any choice counts; between groups all must hol
   cu: { t: "菜系（料理）", k: "r", more: 1, o: () => uniq(R.map(r => r.cuisine)).map(c => [c, c]), has: (o, v) => o.cuisine === v },
   place: { t: "在哪裡買（外食）", k: "x", more: 1, o: () => uniq(X.map(r => r.place)).map(c => [c, c]), has: (o, v) => o.place === v }
 };
-const ONE = { time: { t: "總時間", o: [[10, "10 分內"], [15, "15 分內"], [30, "30 分內"]], ok: (o, v) => o.k === "x" || o.time <= v }, max: { t: "熱量（一份）", o: [[100, "100 大卡內"], [200, "200 大卡內"], [400, "400 大卡內"], [600, "600 大卡內"]], ok: (o, v) => o.nu.kcal <= v }, minp: { t: "蛋白質（一份）", o: [[10, "10 g 以上"], [20, "20 g 以上"], [30, "30 g 以上"]], ok: (o, v) => o.nu.p >= v } };
-const SORT = { "": "推薦（簡單、當季優先）", kcal: "熱量低到高", p: "蛋白質比例高到低", time: "時間短到長" };
+const ONE = { time: { t: "總時間", o: [[10, "10 分內"], [15, "15 分內"], [30, "30 分內"]], ok: (o, v) => o.k === "x" || o.time <= v }, max: { t: "熱量上限（一份）", o: [[100, "100 大卡內"], [200, "200 大卡內"], [400, "400 大卡內"], [600, "600 大卡內"]], ok: (o, v) => o.nu.kcal <= v }, mink: { t: "熱量下限（放縱餐）", o: [[600, "600 大卡以上"], [800, "800 大卡以上"], [1000, "1,000 大卡以上"]], ok: (o, v) => o.nu.kcal >= v }, minp: { t: "蛋白質（一份）", o: [[10, "10 g 以上"], [20, "20 g 以上"], [30, "30 g 以上"]], ok: (o, v) => o.nu.p >= v } };
+const SORT = { "": "推薦（簡單、當季優先）", kcal: "熱量低到高", kcald: "熱量高到低", p: "蛋白質比例高到低", time: "時間短到長" };
 function match(o, f) {
   if (f.kind && o.k !== f.kind) return false;
   if (o.k === "f" && (f.time || f.tool.length)) { if (!o.ways.some(w => (!w.tool || f.all || P().tools.includes(w.tool)) && (!f.time || w.time <= f.time) && (!f.tool.length || f.tool.includes(w.tool)))) return false; }
@@ -382,12 +382,12 @@ function spin() {
 const byText = (a, q) => { const w = q.trim().toLowerCase(); if (!w) return a; const v = o => { const n = o.name.toLowerCase(), al = (o.alias || []).map(x => x.toLowerCase()); return (n === w ? 0 : al.includes(w) ? 1 : n.startsWith(w) ? 2 : n.includes(w) ? 3 : al.some(x => x.includes(w)) ? 4 : 6) + (o.k === "f" ? 0 : o.k === "r" ? .3 + o.e * .1 : .5); }; return a.map(o => [v(o), o]).sort((x, y) => x[0] - y[0]).map(x => x[1]); };
 function found() {
   let a = base("Q").filter(o => match(o, Q));
-  if (Q.sort === "kcal") a.sort((x, y) => x.nu.kcal - y.nu.kcal); else if (Q.sort === "p") a.sort((x, y) => (y.nu.p || 0) / (y.nu.kcal || 1e9) - (x.nu.p || 0) / (x.nu.kcal || 1e9)); else if (Q.sort === "time") a.sort((x, y) => (x.time || 0) - (y.time || 0)); else a = Q.q ? byText(a, Q.q) : byRec(a);
+  if (Q.sort === "kcal") a.sort((x, y) => x.nu.kcal - y.nu.kcal); else if (Q.sort === "kcald") a.sort((x, y) => y.nu.kcal - x.nu.kcal); else if (Q.sort === "p") a.sort((x, y) => (y.nu.p || 0) / (y.nu.kcal || 1e9) - (x.nu.p || 0) / (x.nu.kcal || 1e9)); else if (Q.sort === "time") a.sort((x, y) => (x.time || 0) - (y.time || 0)); else a = Q.q ? byText(a, Q.q) : byRec(a);
   return a;
 }
 const listHtml = a => a.slice(0, Q.n).map(card).join("") || `<p>沒有符合的。${chosen(Q).length ? "拿掉一個條件試試。" : "換個關鍵字試試，例如食材名。"}</p>`;
 const more = a => a.length > Q.n ? `<p style="text-align:center;padding:20px"><button class="btn plain" data-act="more">再看 40 個</button></p>` : "";
-const SHORT = [["eff", "0", "直接吃"], ["time", 15, "15 分內"], ["minp", 20, "高蛋白"], ["is", "season", "當季"], ["is", "fav", "收藏"]];
+const SHORT = [["eff", "0", "直接吃"], ["time", 15, "15 分內"], ["minp", 20, "高蛋白"], ["is", "season", "當季"], ["is", "cheat", "放縱餐"], ["is", "fav", "收藏"]];
 const cntHtml = a => {
   const hid = Q.all ? 0 : ALL.filter(o => !isMine(o) && match(o, Q)).length;
   return `找到 ${a.length.toLocaleString()} 個${hid ? `，另有 ${r0(hid)} 個你不吃或沒有器具做 <button class="link" data-act="showall">也顯示</button>` : Q.all ? ` <button class="link" data-act="showall">藏起我不吃的</button>` : ""}`;

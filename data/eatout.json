@@ -1,72 +1,1943 @@
 [
-{"id":"eat01","name":"7-ELEVEN 石安牧場溏心蛋飯糰","place":"超商","meal":["早餐","點心"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx","tip":"蛋白質不多，再配一杯無糖豆漿或一顆茶葉蛋。","nu":{"kcal":168,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat02","name":"7-ELEVEN 新極上飯糰-炙烤鮭魚腹","place":"超商","meal":["早餐","午餐"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx","tip":"同系列飯糰官網標示約 184–228 大卡，差距不大。","nu":{"kcal":184,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat03","name":"7-ELEVEN 雙蔬鮪魚飯糰","place":"超商","meal":["早餐","午餐"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx","tip":"","nu":{"kcal":221,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat04","name":"7-ELEVEN 握便當-黑胡椒烤雞","place":"超商","meal":["早餐","午餐"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx","tip":"加一份沙拉或燙青菜就是一餐。","nu":{"kcal":334,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat05","name":"7-ELEVEN 石安牧場溫泉蛋（2 入）","place":"超商","meal":["早餐","點心"],"portion":"1 盒 2 顆","conf":"official","src":"https://www.7-11.com.tw/freshfoods/14_potato/index.aspx","tip":"附的醬汁少放一點可減鈉。","nu":{"kcal":106,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat06","name":"7-ELEVEN 關東煮 炙燒雞胸肉","place":"超商","meal":["午餐","晚餐","點心"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx","tip":"每份蛋白質 9.2 g，可一次拿兩三個當主菜。","nu":{"kcal":48,"p":9.2,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat07","name":"7-ELEVEN 關東煮 香甜玉米","place":"超商","meal":["午餐","晚餐","點心"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx","tip":"屬於主食，拿了玉米飯糰就省略。","nu":{"kcal":76,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat08","name":"7-ELEVEN 關東煮 中華油豆腐","place":"超商","meal":["午餐","晚餐","點心"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx","tip":"","nu":{"kcal":60,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat09","name":"7-ELEVEN 關東煮 白蘿蔔","place":"超商","meal":["午餐","晚餐","點心"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx","tip":"湯不要喝，鈉高。","nu":{"kcal":8,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat10","name":"7-ELEVEN 關東煮 手工高麗菜捲","place":"超商","meal":["午餐","晚餐","點心"],"portion":"1 個","conf":"official","src":"https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx","tip":"比丸類、米血糕（129 大卡）划算。","nu":{"kcal":40,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat11","name":"7-ELEVEN 溫野菜-和風時蔬涮肉餐盒","place":"超商","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/23_rice/index.aspx","tip":"","nu":{"kcal":384,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat12","name":"7-ELEVEN 銘記-牛肉河粉","place":"超商","meal":["午餐","晚餐"],"portion":"1 碗","conf":"official","src":"https://www.7-11.com.tw/freshfoods/6_Noodles/index.aspx","tip":"湯留著不喝；蛋白質不夠可加一顆蛋。","nu":{"kcal":265,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat13","name":"烤地瓜（中）","place":"超商","meal":["早餐","點心"],"portion":"約 200 g，以生地瓜營養值估；烤後失水，同重量實際會略高","conf":"est","src":"","tip":"當主食吃，不要再配飯糰或麵包。","nu":{"kcal":242,"p":2.6,"f":0.4,"c":55.6,"na":88,"fib":null}},
-{"id":"eat14","name":"茶葉蛋","place":"超商","meal":["早餐","點心"],"portion":"1 顆，以可食 50 g 雞蛋估；滷汁的鈉未計","conf":"est","src":"","tip":"","nu":{"kcal":72,"p":6.3,"f":4.8,"c":0.3,"na":null,"fib":null}},
-{"id":"eat15","name":"超商無糖豆漿","place":"超商","meal":["早餐","點心"],"portion":"約 400 ml，以一般無糖豆漿估；各品牌濃度不同，以瓶身標示為準","conf":"est","src":"","tip":"認明「無糖」，不是「低糖」。","nu":{"kcal":140,"p":14.4,"f":7.6,"c":5.6,"na":80,"fib":null}},
-{"id":"eat16","name":"7-ELEVEN 肉絲黃金蛋炒飯","place":"超商","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/23_rice/index.aspx","tip":"改拿時蔬涮肉餐盒（384 大卡）或黑胡椒烤雞握便當（334 大卡）。","warn":true,"nu":{"kcal":616,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat17","name":"原味蛋餅","place":"早餐店","meal":["早餐"],"portion":"1 份約 109 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"來源以食材加總，未計煎台用油，實際會多一些。醬油膏少淋。","nu":{"kcal":216.0,"p":10.3,"f":8.5,"c":24.8,"na":null,"fib":null}},
-{"id":"eat18","name":"里肌豬排蛋餅","place":"早餐店","meal":["早餐"],"portion":"1 份約 169 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"來源以食材加總，未計煎台用油，實際會多一些。蛋白質比原味蛋餅高很多。","nu":{"kcal":292.1,"p":18.6,"f":11.0,"c":29.9,"na":null,"fib":null}},
-{"id":"eat19","name":"鮪魚蛋餅","place":"早餐店","meal":["早餐"],"portion":"1 份約 174 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"來源以食材加總，未計煎台用油，實際會多一些。鮪魚多半拌了美乃滋，想更低就換里肌。","nu":{"kcal":359.7,"p":23.5,"f":18.6,"c":24.8,"na":null,"fib":null}},
-{"id":"eat20","name":"里肌豬排漢堡（加蛋）","place":"早餐店","meal":["早餐"],"portion":"1 個約 207 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"來源以食材加總，未計煎台用油，實際會多一些。請店家不加沙拉醬，約少 65 大卡。","nu":{"kcal":435.5,"p":21.6,"f":18.0,"c":47.0,"na":null,"fib":null}},
-{"id":"eat21","name":"蔥抓餅加蛋","place":"早餐店","meal":["早餐","點心"],"portion":"1 份約 186 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"來源以食材加總，未計煎台用油，實際會多一些。想更低就改原味蛋餅。","nu":{"kcal":360.6,"p":13.7,"f":15.9,"c":40.9,"na":null,"fib":null}},
-{"id":"eat22","name":"早餐店無糖豆漿","place":"早餐店","meal":["早餐"],"portion":"330 ml","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"同店含糖豆漿是 201 大卡。","nu":{"kcal":120.1,"p":10.8,"f":5.2,"c":7.2,"na":null,"fib":null}},
-{"id":"eat23","name":"卡啦雞腿堡（加蛋）","place":"早餐店","meal":["早餐"],"portion":"1 個約 273 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"換成里肌豬排漢堡加蛋，約少 300 大卡。","warn":true,"nu":{"kcal":737.1,"p":27.4,"f":40.4,"c":66.2,"na":null,"fib":null}},
-{"id":"eat24","name":"早餐店奶茶（全糖）","place":"早餐店","meal":["早餐"],"portion":"1 杯約 350 ml","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf","tip":"糖就占 47 g；改無糖豆漿或無糖紅茶。","warn":true,"nu":{"kcal":300.5,"p":6.0,"f":6.5,"c":54.5,"na":null,"fib":null}},
-{"id":"eat25","name":"滷雞腿便當（糙米飯、3 份蔬菜）","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"1 個，衛福部健康盒餐範例","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。一般店家飯量較多，請店家飯減半。","nu":{"kcal":578,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat26","name":"迷迭香烤雞腿便當（紫米飯）","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"1 個，衛福部健康盒餐範例","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。重點是用烤的，不是炸的。","nu":{"kcal":466,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat27","name":"蒲燒鯛魚飯包","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"1 個，衛福部健康盒餐範例","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。蒲燒醬含糖，醬汁不要拌飯。","nu":{"kcal":650,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat28","name":"自助餐自選：半碗飯＋蒸魚＋三樣青菜","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"飯 100 g、鯛魚 100 g、青菜共 300 g、炒菜油 15 g（估）","conf":"est","src":"","tip":"夾菜時瀝一下油，不淋滷汁。","nu":{"kcal":438,"p":30.2,"f":17.6,"c":42.6,"na":null,"fib":null}},
-{"id":"eat29","name":"焢肉便當","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"1 個，傳統盒餐","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。改滷雞腿便當、飯減半。","warn":true,"nu":{"kcal":900,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat30","name":"炸豬排便當（排骨便當類）","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"1 個，傳統盒餐","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。改滷排骨或烤雞腿，飯減半、配菜換燙青菜。","warn":true,"nu":{"kcal":1000,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat31","name":"炸雞腿便當","place":"自助餐便當","meal":["午餐","晚餐"],"portion":"1 個，傳統盒餐","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。改滷或烤的雞腿；不能換就去皮、飯減半。","warn":true,"nu":{"kcal":1300,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat32","name":"古早味米粉湯","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"1 碗約 700 g（含湯）","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf","tip":"蛋白質很少，加一份瘦肉類黑白切或皮蛋豆腐。","nu":{"kcal":388.0,"p":6.6,"f":1.9,"c":88.2,"na":null,"fib":null}},
-{"id":"eat33","name":"白意麵湯麵","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"1 碗約 780 g（含湯）","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf","tip":"麵量偏多，可請店家麵減半。","nu":{"kcal":510.0,"p":22.4,"f":3.5,"c":99.1,"na":null,"fib":null}},
-{"id":"eat34","name":"骨仔肉湯（大骨邊肉湯）","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"1 碗約 656 g（含湯）","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf","tip":"","nu":{"kcal":160.9,"p":14.8,"f":10.7,"c":3.2,"na":null,"fib":null}},
-{"id":"eat35","name":"燙青菜（小，不加肉燥）","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"100 g 青菜","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf","tip":"來源未計醬料；跟店家說不加肉燥和油蔥。","nu":{"kcal":25.0,"p":null,"f":null,"c":5.0,"na":null,"fib":null}},
-{"id":"eat36","name":"皮蛋豆腐","place":"麵店小吃","meal":["午餐","晚餐","點心"],"portion":"1 份約 220 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf","tip":"醬油膏少淋。","nu":{"kcal":206.5,"p":15.5,"f":13.9,"c":4.2,"na":null,"fib":null}},
-{"id":"eat37","name":"滷肉飯（大碗）","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"1 碗約 370 g，其中飯 280 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf","tip":"換小碗，再加燙青菜和一顆滷蛋；另一份營養師資料為 648 大卡。","nu":{"kcal":698.0,"p":25.6,"f":13.3,"c":114.8,"na":null,"fib":null}},
-{"id":"eat38","name":"蚵仔麵線","place":"麵店小吃","meal":["午餐","晚餐","點心"],"portion":"1 份（來源未註明重量）","conf":"ref","src":"https://health.tvbs.com.tw/nutrition/327749","tip":"勾芡和麵線都是澱粉，不要再配飯。","nu":{"kcal":415,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat39","name":"潤餅（北部口味）","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"1 捲","conf":"ref","src":"https://health.tvbs.com.tw/nutrition/327749","tip":"請店家不加糖粉、花生粉減量。","nu":{"kcal":495,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat40","name":"清燉牛肉麵","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"熟麵 250 g、牛腱 120 g（生重）、青菜 50 g、油 10 g（估）；湯的鈉未計","conf":"est","src":"","tip":"麵減半、湯不喝；紅燒湯頭的油會更多。","nu":{"kcal":562,"p":33.8,"f":15.9,"c":68.7,"na":null,"fib":null}},
-{"id":"eat41","name":"水餃（20 顆）","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"20 顆","conf":"ref","src":"https://health.tvbs.com.tw/nutrition/327749","tip":"減到 10 顆大約減半，再配燙青菜和清湯，不點酸辣湯。","warn":true,"nu":{"kcal":1200,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat42","name":"花枝炒麵","place":"麵店小吃","meal":["午餐","晚餐"],"portion":"1 份（來源未註明重量）","conf":"ref","src":"https://health.tvbs.com.tw/nutrition/327749","tip":"改湯麵或米粉湯，油少很多。","warn":true,"nu":{"kcal":768,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat43","name":"個人小火鍋：清湯雞肉鍋（不加飯）","place":"火鍋","meal":["午餐","晚餐"],"portion":"去皮雞腿肉 150 g、葉菜 300 g、金針菇 50 g、嫩豆腐 100 g（估）；不含沾醬與加工火鍋料","conf":"est","src":"","tip":"沾醬用醬油、蔥、蒜、醋，不加沙茶；餃類丸類換青菜。","nu":{"kcal":308,"p":39.2,"f":9.4,"c":16.8,"na":null,"fib":null}},
-{"id":"eat44","name":"個人小火鍋：昆布海鮮鍋＋半碗飯","place":"火鍋","meal":["午餐","晚餐"],"portion":"魚片 100 g、蝦仁 60 g、蛤蜊肉 30 g、葉菜 250 g、板豆腐 100 g、飯 100 g（估）；不含沾醬","conf":"est","src":"","tip":"海鮮先下，菜後下，湯不喝。","nu":{"kcal":432,"p":49.0,"f":6.4,"c":45.8,"na":null,"fib":null}},
-{"id":"eat45","name":"涮涮鍋：瘦牛肉片＋一碗飯","place":"火鍋","meal":["午餐","晚餐"],"portion":"瘦牛肉片 150 g、葉菜 250 g、嫩豆腐 100 g、飯 200 g（估）；不含沾醬","conf":"est","src":"","tip":"選瘦肉部位；五花牛或霜降熱量會高很多。飯減半約少 140 大卡。","nu":{"kcal":606,"p":44.4,"f":14.9,"c":72.0,"na":null,"fib":null}},
-{"id":"eat46","name":"麻辣鍋＋沙茶醬＋一碗飯","place":"火鍋","meal":["午餐","晚餐"],"portion":"牛肉片 100 g、梅花豬 100 g、板豆腐 100 g、葉菜 150 g、飯 200 g、吃進的湯油與沙茶共 40 g 油（估）","conf":"est","src":"","tip":"換清湯或昆布鍋底、不沾沙茶、不加飯；鴨血和豆腐吸滿湯油，少拿。","warn":true,"nu":{"kcal":1088,"p":54.0,"f":64.2,"c":72.8,"na":null,"fib":null}},
-{"id":"eat47","name":"SUBWAY 6 吋香烤雞肉","place":"速食","meal":["早餐","午餐","晚餐"],"portion":"1 份約 220 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf","tip":"來源表只列麵包與主料，起司和醬料要另計。醬選芥末或醋，蔬菜可多加。","nu":{"kcal":291,"p":21,"f":4.5,"c":41,"na":null,"fib":null}},
-{"id":"eat48","name":"SUBWAY 6 吋鮮嫩雞柳","place":"速食","meal":["早餐","午餐","晚餐"],"portion":"1 份約 217 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf","tip":"來源表只列麵包與主料，起司和醬料要另計。","nu":{"kcal":284,"p":23,"f":3.6,"c":39,"na":null,"fib":null}},
-{"id":"eat49","name":"SUBWAY 6 吋火雞火腿","place":"速食","meal":["早餐","午餐","晚餐"],"portion":"1 份約 209 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf","tip":"來源表只列麵包與主料，起司和醬料要另計。","nu":{"kcal":270,"p":17,"f":3.6,"c":42,"na":null,"fib":null}},
-{"id":"eat50","name":"SUBWAY 6 吋素食蔬菜","place":"速食","meal":["早餐","午餐","晚餐"],"portion":"1 份約 153 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf","tip":"來源表只列麵包與主料，起司和醬料要另計。蛋白質少，可加蛋（約 41 大卡）。","nu":{"kcal":210,"p":8,"f":2.2,"c":38,"na":null,"fib":null}},
-{"id":"eat51","name":"SUBWAY 6 吋鮪魚","place":"速食","meal":["早餐","午餐","晚餐"],"portion":"1 份約 216 g","conf":"ref","src":"https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf","tip":"來源表只列麵包與主料，起司和醬料要另計。鮪魚已拌醬，不要再加美乃滋類醬。","nu":{"kcal":345,"p":20,"f":10.3,"c":42,"na":null,"fib":null}},
-{"id":"eat52","name":"麥當勞 嫩煎雞腿堡","place":"速食","meal":["午餐","晚餐"],"portion":"1 個（單點）","conf":"ref","src":"https://www.nownews.com/news/6725456","tip":"營養師整理的數字，非官網直接讀取，點餐前可對照官網。配沙拉和無糖茶，不點薯條。","nu":{"kcal":390,"p":25,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat53","name":"麥當勞 豬肉滿福堡","place":"速食","meal":["早餐"],"portion":"1 個（單點）","conf":"ref","src":"https://www.nownews.com/news/6725456","tip":"營養師整理的數字，非官網直接讀取，點餐前可對照官網。不加購薯餅。","nu":{"kcal":327,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat54","name":"麥當勞 麥克雞塊（4 塊）","place":"速食","meal":["點心"],"portion":"4 塊","conf":"ref","src":"https://www.nownews.com/news/6725456","tip":"營養師整理的數字，非官網直接讀取，點餐前可對照官網。沾醬另計。","nu":{"kcal":178,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat55","name":"麥當勞 雙層牛肉吉事堡","place":"速食","meal":["午餐","晚餐"],"portion":"1 個（單點）","conf":"ref","src":"https://www.nownews.com/news/6725456","tip":"營養師整理的數字，非官網直接讀取，點餐前可對照官網。換嫩煎雞腿堡約少 85 大卡；真正爆表的是加點薯條和可樂。","warn":true,"nu":{"kcal":475,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat56","name":"7-ELEVEN 21Plus 主廚烤雞時蔬餐","place":"健康餐盒","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/23_rice/index.aspx","tip":"","nu":{"kcal":432,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat57","name":"7-ELEVEN 增雞蛋白餐","place":"健康餐盒","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/23_rice/index.aspx","tip":"熱量不低，飯留三分之一。","nu":{"kcal":595,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat58","name":"低卡高纖餐盒（白飯加糙米飯、2.5 份蔬菜）","place":"健康餐盒","meal":["午餐","晚餐"],"portion":"1 個，衛福部健康盒餐範例","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。","nu":{"kcal":546,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat59","name":"輕食餐：什錦鮮蔬飯（吻仔魚、杏鮑菇）","place":"健康餐盒","meal":["午餐","晚餐"],"portion":"1 個，衛福部健康盒餐範例","conf":"official","src":"https://www.mohw.gov.tw/fp-3159-23949-1.html","tip":"較早期的政府資料，各店份量差異大。蛋白質偏少，可加一顆蛋。","nu":{"kcal":380,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat60","name":"舒肥雞胸餐盒","place":"健康餐盒","meal":["午餐","晚餐"],"portion":"雞胸肉 130 g（生重）、糙米飯 150 g、花椰菜與高麗菜共 160 g、水煮蛋半顆、油 8 g（估）；不含醬包","conf":"est","src":"","tip":"醬包分開放，胡麻醬換和風醋醬；多數店家會標熱量，以店家為準。","nu":{"kcal":505,"p":41.5,"f":14.7,"c":51.8,"na":null,"fib":null}},
-{"id":"eat61","name":"7-ELEVEN 北海道蕎麥風味沾麵","place":"日韓料理","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/6_Noodles/index.aspx","tip":"蛋白質少，配溫泉蛋或雞胸；沾醬不要喝。","nu":{"kcal":336,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat62","name":"7-ELEVEN Homeal 韓式牛肉拌飯（冷凍）","place":"日韓料理","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/23_rice/index.aspx","tip":"辣醬先放一半。","nu":{"kcal":546,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat63","name":"綜合握壽司（8 貫）","place":"日韓料理","meal":["午餐","晚餐"],"portion":"醋飯 160 g、鮭魚 60 g、白肉魚 30 g、蝦 30 g、醋飯的糖 6 g（估）；不含醬油","conf":"est","src":"","tip":"避開炙燒美乃滋、炸蝦捲；配味噌湯和毛豆。","nu":{"kcal":427,"p":29.0,"f":9.2,"c":55.6,"na":null,"fib":null}},
-{"id":"eat64","name":"韓式嫩豆腐鍋＋半碗飯","place":"日韓料理","meal":["午餐","晚餐"],"portion":"嫩豆腐 250 g、泡菜 80 g、蛋 1 顆、梅花豬 40 g、蛤蜊肉 30 g、油 8 g、飯 100 g（估）；湯的鈉未計","conf":"est","src":"","tip":"小菜和湯的鈉都高，湯留一半。","nu":{"kcal":526,"p":32.5,"f":25.0,"c":42.4,"na":null,"fib":null}},
-{"id":"eat65","name":"7-ELEVEN 壹番屋-豬排咖哩蛋包飯","place":"日韓料理","meal":["午餐","晚餐"],"portion":"1 盒","conf":"official","src":"https://www.7-11.com.tw/freshfoods/23_rice/index.aspx","tip":"改蕎麥沾麵（336 大卡）或韓式牛肉拌飯（546 大卡）。","warn":true,"nu":{"kcal":770,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat66","name":"星巴克 美式咖啡","place":"手搖飲咖啡","meal":["早餐","點心"],"portion":"1 杯（來源未註明杯型）","conf":"ref","src":"https://health.tvbs.com.tw/nutrition/336701","tip":"","nu":{"kcal":22,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat67","name":"星巴克 那堤","place":"手搖飲咖啡","meal":["早餐","點心"],"portion":"1 杯（來源未註明杯型，可能是大杯型）","conf":"ref","src":"https://health.tvbs.com.tw/nutrition/336701","tip":"點小一號的杯型、換低脂奶；不加糖漿。","nu":{"kcal":295,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat68","name":"無糖綠茶／無糖紅茶","place":"手搖飲咖啡","meal":["午餐","點心"],"portion":"約 700 ml，無糖、無奶、無配料，熱量視為 0（估）","conf":"est","src":"","tip":"睡不好的人下午後改無咖啡因的茶。","nu":{"kcal":0,"p":0,"f":0,"c":0,"na":null,"fib":null}},
-{"id":"eat69","name":"手搖大杯紅茶（全糖）","place":"手搖飲咖啡","meal":["點心"],"portion":"約 650–700 ml；官方範圍 160–216 大卡，取上限","conf":"official","src":"https://www.mohw.gov.tw/fp-16-18989-1.html","tip":"改無糖就幾乎沒有熱量；戒不掉先從微糖開始。","warn":true,"nu":{"kcal":216,"p":null,"f":null,"c":null,"na":null,"fib":null}},
-{"id":"eat70","name":"珍珠奶茶（全糖）","place":"手搖飲咖啡","meal":["點心"],"portion":"700 ml；官方說法是「有的高達」550 大卡，屬於偏高值","conf":"official","src":"https://www.mohw.gov.tw/cp-2704-23129-1.html","tip":"改無糖鮮奶茶、不加珍珠，或直接喝無糖茶。","warn":true,"nu":{"kcal":550,"p":null,"f":null,"c":null,"na":null,"fib":null}}
+  {
+    "id": "eat01",
+    "name": "7-ELEVEN 石安牧場溏心蛋飯糰",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx",
+    "tip": "蛋白質不多，再配一杯無糖豆漿或一顆茶葉蛋。",
+    "nu": {
+      "kcal": 168,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat02",
+    "name": "7-ELEVEN 新極上飯糰-炙烤鮭魚腹",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "午餐"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx",
+    "tip": "同系列飯糰官網標示約 184–228 大卡，差距不大。",
+    "nu": {
+      "kcal": 184,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat03",
+    "name": "7-ELEVEN 雙蔬鮪魚飯糰",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "午餐"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx",
+    "tip": "",
+    "nu": {
+      "kcal": 221,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat04",
+    "name": "7-ELEVEN 握便當-黑胡椒烤雞",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "午餐"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/1_Ricerolls/index.aspx",
+    "tip": "加一份沙拉或燙青菜就是一餐。",
+    "nu": {
+      "kcal": 334,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat05",
+    "name": "7-ELEVEN 石安牧場溫泉蛋（2 入）",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 盒 2 顆",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/14_potato/index.aspx",
+    "tip": "附的醬汁少放一點可減鈉。",
+    "nu": {
+      "kcal": 106,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat06",
+    "name": "7-ELEVEN 關東煮 炙燒雞胸肉",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx",
+    "tip": "每份蛋白質 9.2 g，可一次拿兩三個當主菜。",
+    "nu": {
+      "kcal": 48,
+      "p": 9.2,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat07",
+    "name": "7-ELEVEN 關東煮 香甜玉米",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx",
+    "tip": "屬於主食，拿了玉米飯糰就省略。",
+    "nu": {
+      "kcal": 76,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat08",
+    "name": "7-ELEVEN 關東煮 中華油豆腐",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx",
+    "tip": "",
+    "nu": {
+      "kcal": 60,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat09",
+    "name": "7-ELEVEN 關東煮 白蘿蔔",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx",
+    "tip": "湯不要喝，鈉高。",
+    "nu": {
+      "kcal": 8,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat10",
+    "name": "7-ELEVEN 關東煮 手工高麗菜捲",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 個",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/7_Oden/index.aspx",
+    "tip": "比丸類、米血糕（129 大卡）划算。",
+    "nu": {
+      "kcal": 40,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat11",
+    "name": "7-ELEVEN 溫野菜-和風時蔬涮肉餐盒",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/23_rice/index.aspx",
+    "tip": "",
+    "nu": {
+      "kcal": 384,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat12",
+    "name": "7-ELEVEN 銘記-牛肉河粉",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 碗",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/6_Noodles/index.aspx",
+    "tip": "湯留著不喝；蛋白質不夠可加一顆蛋。",
+    "nu": {
+      "kcal": 265,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat13",
+    "name": "烤地瓜（中）",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "約 200 g，以生地瓜營養值估；烤後失水，同重量實際會略高",
+    "conf": "est",
+    "src": "",
+    "tip": "當主食吃，不要再配飯糰或麵包。",
+    "nu": {
+      "kcal": 242,
+      "p": 2.6,
+      "f": 0.4,
+      "c": 55.6,
+      "na": 88,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat14",
+    "name": "茶葉蛋",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 顆，以可食 50 g 雞蛋估；滷汁的鈉未計",
+    "conf": "est",
+    "src": "",
+    "tip": "",
+    "nu": {
+      "kcal": 72,
+      "p": 6.3,
+      "f": 4.8,
+      "c": 0.3,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat15",
+    "name": "超商無糖豆漿",
+    "place": "超商",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "約 400 ml，以一般無糖豆漿估；各品牌濃度不同，以瓶身標示為準",
+    "conf": "est",
+    "src": "",
+    "tip": "認明「無糖」，不是「低糖」。",
+    "nu": {
+      "kcal": 140,
+      "p": 14.4,
+      "f": 7.6,
+      "c": 5.6,
+      "na": 80,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat16",
+    "name": "7-ELEVEN 肉絲黃金蛋炒飯",
+    "place": "超商",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/23_rice/index.aspx",
+    "tip": "改拿時蔬涮肉餐盒（384 大卡）或黑胡椒烤雞握便當（334 大卡）。",
+    "warn": true,
+    "nu": {
+      "kcal": 616,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat17",
+    "name": "原味蛋餅",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 份約 109 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "來源以食材加總，未計煎台用油，實際會多一些。醬油膏少淋。",
+    "nu": {
+      "kcal": 216.0,
+      "p": 10.3,
+      "f": 8.5,
+      "c": 24.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat18",
+    "name": "里肌豬排蛋餅",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 份約 169 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "來源以食材加總，未計煎台用油，實際會多一些。蛋白質比原味蛋餅高很多。",
+    "nu": {
+      "kcal": 292.1,
+      "p": 18.6,
+      "f": 11.0,
+      "c": 29.9,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat19",
+    "name": "鮪魚蛋餅",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 份約 174 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "來源以食材加總，未計煎台用油，實際會多一些。鮪魚多半拌了美乃滋，想更低就換里肌。",
+    "nu": {
+      "kcal": 359.7,
+      "p": 23.5,
+      "f": 18.6,
+      "c": 24.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat20",
+    "name": "里肌豬排漢堡（加蛋）",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 個約 207 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "來源以食材加總，未計煎台用油，實際會多一些。請店家不加沙拉醬，約少 65 大卡。",
+    "nu": {
+      "kcal": 435.5,
+      "p": 21.6,
+      "f": 18.0,
+      "c": 47.0,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat21",
+    "name": "蔥抓餅加蛋",
+    "place": "早餐店",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 份約 186 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "來源以食材加總，未計煎台用油，實際會多一些。想更低就改原味蛋餅。",
+    "nu": {
+      "kcal": 360.6,
+      "p": 13.7,
+      "f": 15.9,
+      "c": 40.9,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat22",
+    "name": "早餐店無糖豆漿",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "330 ml",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "同店含糖豆漿是 201 大卡。",
+    "nu": {
+      "kcal": 120.1,
+      "p": 10.8,
+      "f": 5.2,
+      "c": 7.2,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat23",
+    "name": "卡啦雞腿堡（加蛋）",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 個約 273 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "換成里肌豬排漢堡加蛋，約少 300 大卡。",
+    "warn": true,
+    "nu": {
+      "kcal": 737.1,
+      "p": 27.4,
+      "f": 40.4,
+      "c": 66.2,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat24",
+    "name": "早餐店奶茶（全糖）",
+    "place": "早餐店",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 杯約 350 ml",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227133959095.pdf",
+    "tip": "糖就占 47 g；改無糖豆漿或無糖紅茶。",
+    "warn": true,
+    "nu": {
+      "kcal": 300.5,
+      "p": 6.0,
+      "f": 6.5,
+      "c": 54.5,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat25",
+    "name": "滷雞腿便當（糙米飯、3 份蔬菜）",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，衛福部健康盒餐範例",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。一般店家飯量較多，請店家飯減半。",
+    "nu": {
+      "kcal": 578,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat26",
+    "name": "迷迭香烤雞腿便當（紫米飯）",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，衛福部健康盒餐範例",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。重點是用烤的，不是炸的。",
+    "nu": {
+      "kcal": 466,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat27",
+    "name": "蒲燒鯛魚飯包",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，衛福部健康盒餐範例",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。蒲燒醬含糖，醬汁不要拌飯。",
+    "nu": {
+      "kcal": 650,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat28",
+    "name": "自助餐自選：半碗飯＋蒸魚＋三樣青菜",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "飯 100 g、鯛魚 100 g、青菜共 300 g、炒菜油 15 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "夾菜時瀝一下油，不淋滷汁。",
+    "nu": {
+      "kcal": 438,
+      "p": 30.2,
+      "f": 17.6,
+      "c": 42.6,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat29",
+    "name": "焢肉便當",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，傳統盒餐",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。改滷雞腿便當、飯減半。",
+    "warn": true,
+    "nu": {
+      "kcal": 900,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat30",
+    "name": "炸豬排便當（排骨便當類）",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，傳統盒餐",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。改滷排骨或烤雞腿，飯減半、配菜換燙青菜。",
+    "warn": true,
+    "nu": {
+      "kcal": 1000,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat31",
+    "name": "炸雞腿便當",
+    "place": "自助餐便當",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，傳統盒餐",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。改滷或烤的雞腿；不能換就去皮、飯減半。",
+    "warn": true,
+    "nu": {
+      "kcal": 1300,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat32",
+    "name": "古早味米粉湯",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 碗約 700 g（含湯）",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf",
+    "tip": "蛋白質很少，加一份瘦肉類黑白切或皮蛋豆腐。",
+    "nu": {
+      "kcal": 388.0,
+      "p": 6.6,
+      "f": 1.9,
+      "c": 88.2,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat33",
+    "name": "白意麵湯麵",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 碗約 780 g（含湯）",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf",
+    "tip": "麵量偏多，可請店家麵減半。",
+    "nu": {
+      "kcal": 510.0,
+      "p": 22.4,
+      "f": 3.5,
+      "c": 99.1,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat34",
+    "name": "骨仔肉湯（大骨邊肉湯）",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 碗約 656 g（含湯）",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf",
+    "tip": "",
+    "nu": {
+      "kcal": 160.9,
+      "p": 14.8,
+      "f": 10.7,
+      "c": 3.2,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat35",
+    "name": "燙青菜（小，不加肉燥）",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "100 g 青菜",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf",
+    "tip": "來源未計醬料；跟店家說不加肉燥和油蔥。",
+    "nu": {
+      "kcal": 25.0,
+      "p": null,
+      "f": null,
+      "c": 5.0,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat36",
+    "name": "皮蛋豆腐",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 份約 220 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf",
+    "tip": "醬油膏少淋。",
+    "nu": {
+      "kcal": 206.5,
+      "p": 15.5,
+      "f": 13.9,
+      "c": 4.2,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat37",
+    "name": "滷肉飯（大碗）",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 碗約 370 g，其中飯 280 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20240904150026235.pdf",
+    "tip": "換小碗，再加燙青菜和一顆滷蛋；另一份營養師資料為 648 大卡。",
+    "nu": {
+      "kcal": 698.0,
+      "p": 25.6,
+      "f": 13.3,
+      "c": 114.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat38",
+    "name": "蚵仔麵線",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 份（來源未註明重量）",
+    "conf": "ref",
+    "src": "https://health.tvbs.com.tw/nutrition/327749",
+    "tip": "勾芡和麵線都是澱粉，不要再配飯。",
+    "nu": {
+      "kcal": 415,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat39",
+    "name": "潤餅（北部口味）",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 捲",
+    "conf": "ref",
+    "src": "https://health.tvbs.com.tw/nutrition/327749",
+    "tip": "請店家不加糖粉、花生粉減量。",
+    "nu": {
+      "kcal": 495,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat40",
+    "name": "清燉牛肉麵",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "熟麵 250 g、牛腱 120 g（生重）、青菜 50 g、油 10 g（估）；湯的鈉未計",
+    "conf": "est",
+    "src": "",
+    "tip": "麵減半、湯不喝；紅燒湯頭的油會更多。",
+    "nu": {
+      "kcal": 562,
+      "p": 33.8,
+      "f": 15.9,
+      "c": 68.7,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat41",
+    "name": "水餃（20 顆）",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "20 顆",
+    "conf": "ref",
+    "src": "https://health.tvbs.com.tw/nutrition/327749",
+    "tip": "減到 10 顆大約減半，再配燙青菜和清湯，不點酸辣湯。",
+    "warn": true,
+    "nu": {
+      "kcal": 1200,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat42",
+    "name": "花枝炒麵",
+    "place": "麵店小吃",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 份（來源未註明重量）",
+    "conf": "ref",
+    "src": "https://health.tvbs.com.tw/nutrition/327749",
+    "tip": "改湯麵或米粉湯，油少很多。",
+    "warn": true,
+    "nu": {
+      "kcal": 768,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat43",
+    "name": "個人小火鍋：清湯雞肉鍋（不加飯）",
+    "place": "火鍋",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "去皮雞腿肉 150 g、葉菜 300 g、金針菇 50 g、嫩豆腐 100 g（估）；不含沾醬與加工火鍋料",
+    "conf": "est",
+    "src": "",
+    "tip": "沾醬用醬油、蔥、蒜、醋，不加沙茶；餃類丸類換青菜。",
+    "nu": {
+      "kcal": 308,
+      "p": 39.2,
+      "f": 9.4,
+      "c": 16.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat44",
+    "name": "個人小火鍋：昆布海鮮鍋＋半碗飯",
+    "place": "火鍋",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "魚片 100 g、蝦仁 60 g、蛤蜊肉 30 g、葉菜 250 g、板豆腐 100 g、飯 100 g（估）；不含沾醬",
+    "conf": "est",
+    "src": "",
+    "tip": "海鮮先下，菜後下，湯不喝。",
+    "nu": {
+      "kcal": 432,
+      "p": 49.0,
+      "f": 6.4,
+      "c": 45.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat45",
+    "name": "涮涮鍋：瘦牛肉片＋一碗飯",
+    "place": "火鍋",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "瘦牛肉片 150 g、葉菜 250 g、嫩豆腐 100 g、飯 200 g（估）；不含沾醬",
+    "conf": "est",
+    "src": "",
+    "tip": "選瘦肉部位；五花牛或霜降熱量會高很多。飯減半約少 140 大卡。",
+    "nu": {
+      "kcal": 606,
+      "p": 44.4,
+      "f": 14.9,
+      "c": 72.0,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat46",
+    "name": "麻辣鍋＋沙茶醬＋一碗飯",
+    "place": "火鍋",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "牛肉片 100 g、梅花豬 100 g、板豆腐 100 g、葉菜 150 g、飯 200 g、吃進的湯油與沙茶共 40 g 油（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "換清湯或昆布鍋底、不沾沙茶、不加飯；鴨血和豆腐吸滿湯油，少拿。",
+    "warn": true,
+    "nu": {
+      "kcal": 1088,
+      "p": 54.0,
+      "f": 64.2,
+      "c": 72.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat47",
+    "name": "SUBWAY 6 吋香烤雞肉",
+    "place": "速食",
+    "meal": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 份約 220 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf",
+    "tip": "來源表只列麵包與主料，起司和醬料要另計。醬選芥末或醋，蔬菜可多加。",
+    "nu": {
+      "kcal": 291,
+      "p": 21,
+      "f": 4.5,
+      "c": 41,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat48",
+    "name": "SUBWAY 6 吋鮮嫩雞柳",
+    "place": "速食",
+    "meal": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 份約 217 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf",
+    "tip": "來源表只列麵包與主料，起司和醬料要另計。",
+    "nu": {
+      "kcal": 284,
+      "p": 23,
+      "f": 3.6,
+      "c": 39,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat49",
+    "name": "SUBWAY 6 吋火雞火腿",
+    "place": "速食",
+    "meal": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 份約 209 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf",
+    "tip": "來源表只列麵包與主料，起司和醬料要另計。",
+    "nu": {
+      "kcal": 270,
+      "p": 17,
+      "f": 3.6,
+      "c": 42,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat50",
+    "name": "SUBWAY 6 吋素食蔬菜",
+    "place": "速食",
+    "meal": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 份約 153 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf",
+    "tip": "來源表只列麵包與主料，起司和醬料要另計。蛋白質少，可加蛋（約 41 大卡）。",
+    "nu": {
+      "kcal": 210,
+      "p": 8,
+      "f": 2.2,
+      "c": 38,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat51",
+    "name": "SUBWAY 6 吋鮪魚",
+    "place": "速食",
+    "meal": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 份約 216 g",
+    "conf": "ref",
+    "src": "https://ga.nycu.edu.tw/userfiles/gach/files/20231227134640018.pdf",
+    "tip": "來源表只列麵包與主料，起司和醬料要另計。鮪魚已拌醬，不要再加美乃滋類醬。",
+    "nu": {
+      "kcal": 345,
+      "p": 20,
+      "f": 10.3,
+      "c": 42,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat52",
+    "name": "麥當勞 嫩煎雞腿堡",
+    "place": "速食",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個（單點）",
+    "conf": "ref",
+    "src": "https://www.nownews.com/news/6725456",
+    "tip": "營養師整理的數字，非官網直接讀取，點餐前可對照官網。配沙拉和無糖茶，不點薯條。",
+    "nu": {
+      "kcal": 390,
+      "p": 25,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat53",
+    "name": "麥當勞 豬肉滿福堡",
+    "place": "速食",
+    "meal": [
+      "早餐"
+    ],
+    "portion": "1 個（單點）",
+    "conf": "ref",
+    "src": "https://www.nownews.com/news/6725456",
+    "tip": "營養師整理的數字，非官網直接讀取，點餐前可對照官網。不加購薯餅。",
+    "nu": {
+      "kcal": 327,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat54",
+    "name": "麥當勞 麥克雞塊（4 塊）",
+    "place": "速食",
+    "meal": [
+      "點心"
+    ],
+    "portion": "4 塊",
+    "conf": "ref",
+    "src": "https://www.nownews.com/news/6725456",
+    "tip": "營養師整理的數字，非官網直接讀取，點餐前可對照官網。沾醬另計。",
+    "nu": {
+      "kcal": 178,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat55",
+    "name": "麥當勞 雙層牛肉吉事堡",
+    "place": "速食",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個（單點）",
+    "conf": "ref",
+    "src": "https://www.nownews.com/news/6725456",
+    "tip": "營養師整理的數字，非官網直接讀取，點餐前可對照官網。換嫩煎雞腿堡約少 85 大卡；真正爆表的是加點薯條和可樂。",
+    "warn": true,
+    "nu": {
+      "kcal": 475,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat56",
+    "name": "7-ELEVEN 21Plus 主廚烤雞時蔬餐",
+    "place": "健康餐盒",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/23_rice/index.aspx",
+    "tip": "",
+    "nu": {
+      "kcal": 432,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat57",
+    "name": "7-ELEVEN 增雞蛋白餐",
+    "place": "健康餐盒",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/23_rice/index.aspx",
+    "tip": "熱量不低，飯留三分之一。",
+    "nu": {
+      "kcal": 595,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat58",
+    "name": "低卡高纖餐盒（白飯加糙米飯、2.5 份蔬菜）",
+    "place": "健康餐盒",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，衛福部健康盒餐範例",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。",
+    "nu": {
+      "kcal": 546,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat59",
+    "name": "輕食餐：什錦鮮蔬飯（吻仔魚、杏鮑菇）",
+    "place": "健康餐盒",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個，衛福部健康盒餐範例",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-3159-23949-1.html",
+    "tip": "較早期的政府資料，各店份量差異大。蛋白質偏少，可加一顆蛋。",
+    "nu": {
+      "kcal": 380,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat60",
+    "name": "舒肥雞胸餐盒",
+    "place": "健康餐盒",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "雞胸肉 130 g（生重）、糙米飯 150 g、花椰菜與高麗菜共 160 g、水煮蛋半顆、油 8 g（估）；不含醬包",
+    "conf": "est",
+    "src": "",
+    "tip": "醬包分開放，胡麻醬換和風醋醬；多數店家會標熱量，以店家為準。",
+    "nu": {
+      "kcal": 505,
+      "p": 41.5,
+      "f": 14.7,
+      "c": 51.8,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat61",
+    "name": "7-ELEVEN 北海道蕎麥風味沾麵",
+    "place": "日韓料理",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/6_Noodles/index.aspx",
+    "tip": "蛋白質少，配溫泉蛋或雞胸；沾醬不要喝。",
+    "nu": {
+      "kcal": 336,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat62",
+    "name": "7-ELEVEN Homeal 韓式牛肉拌飯（冷凍）",
+    "place": "日韓料理",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/23_rice/index.aspx",
+    "tip": "辣醬先放一半。",
+    "nu": {
+      "kcal": 546,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat63",
+    "name": "綜合握壽司（8 貫）",
+    "place": "日韓料理",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "醋飯 160 g、鮭魚 60 g、白肉魚 30 g、蝦 30 g、醋飯的糖 6 g（估）；不含醬油",
+    "conf": "est",
+    "src": "",
+    "tip": "避開炙燒美乃滋、炸蝦捲；配味噌湯和毛豆。",
+    "nu": {
+      "kcal": 427,
+      "p": 29.0,
+      "f": 9.2,
+      "c": 55.6,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat64",
+    "name": "韓式嫩豆腐鍋＋半碗飯",
+    "place": "日韓料理",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "嫩豆腐 250 g、泡菜 80 g、蛋 1 顆、梅花豬 40 g、蛤蜊肉 30 g、油 8 g、飯 100 g（估）；湯的鈉未計",
+    "conf": "est",
+    "src": "",
+    "tip": "小菜和湯的鈉都高，湯留一半。",
+    "nu": {
+      "kcal": 526,
+      "p": 32.5,
+      "f": 25.0,
+      "c": 42.4,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat65",
+    "name": "7-ELEVEN 壹番屋-豬排咖哩蛋包飯",
+    "place": "日韓料理",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盒",
+    "conf": "official",
+    "src": "https://www.7-11.com.tw/freshfoods/23_rice/index.aspx",
+    "tip": "改蕎麥沾麵（336 大卡）或韓式牛肉拌飯（546 大卡）。",
+    "warn": true,
+    "nu": {
+      "kcal": 770,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat66",
+    "name": "星巴克 美式咖啡",
+    "place": "手搖飲咖啡",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 杯（來源未註明杯型）",
+    "conf": "ref",
+    "src": "https://health.tvbs.com.tw/nutrition/336701",
+    "tip": "",
+    "nu": {
+      "kcal": 22,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat67",
+    "name": "星巴克 那堤",
+    "place": "手搖飲咖啡",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 杯（來源未註明杯型，可能是大杯型）",
+    "conf": "ref",
+    "src": "https://health.tvbs.com.tw/nutrition/336701",
+    "tip": "點小一號的杯型、換低脂奶；不加糖漿。",
+    "nu": {
+      "kcal": 295,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat68",
+    "name": "無糖綠茶／無糖紅茶",
+    "place": "手搖飲咖啡",
+    "meal": [
+      "午餐",
+      "點心"
+    ],
+    "portion": "約 700 ml，無糖、無奶、無配料，熱量視為 0（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "睡不好的人下午後改無咖啡因的茶。",
+    "nu": {
+      "kcal": 0,
+      "p": 0,
+      "f": 0,
+      "c": 0,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat69",
+    "name": "手搖大杯紅茶（全糖）",
+    "place": "手搖飲咖啡",
+    "meal": [
+      "點心"
+    ],
+    "portion": "約 650–700 ml；官方範圍 160–216 大卡，取上限",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/fp-16-18989-1.html",
+    "tip": "改無糖就幾乎沒有熱量；戒不掉先從微糖開始。",
+    "warn": true,
+    "nu": {
+      "kcal": 216,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat70",
+    "name": "珍珠奶茶（全糖）",
+    "place": "手搖飲咖啡",
+    "meal": [
+      "點心"
+    ],
+    "portion": "700 ml；官方說法是「有的高達」550 大卡，屬於偏高值",
+    "conf": "official",
+    "src": "https://www.mohw.gov.tw/cp-2704-23129-1.html",
+    "tip": "改無糖鮮奶茶、不加珍珠，或直接喝無糖茶。",
+    "warn": true,
+    "nu": {
+      "kcal": 550,
+      "p": null,
+      "f": null,
+      "c": null,
+      "na": null,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat71",
+    "name": "鹹酥雞拼盤（雞肉＋甜不辣＋米血＋九層塔）",
+    "place": "放縱餐",
+    "meal": [
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 大份約 350 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "放縱餐就開心吃；隔天多喝水、把蔬菜與蛋白質拉高即可。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1080,
+      "p": 38.0,
+      "f": 62.0,
+      "c": 92.0,
+      "na": 1650,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat72",
+    "name": "夜市酥炸大雞排（不切）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 片約 250 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "蛋白質不低但油脂與裹粉熱量高；配無糖茶解膩。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 780,
+      "p": 42.0,
+      "f": 46.0,
+      "c": 48.0,
+      "na": 1150,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat73",
+    "name": "韓式洋釀炸雞（半雞）",
+    "place": "放縱餐",
+    "meal": [
+      "晚餐",
+      "點心"
+    ],
+    "portion": "半隻約 350 g 含甜辣醬（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "裹滿甜辣糖醬熱量飆升，建議跟朋友分食更剛剛好。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1150,
+      "p": 48.0,
+      "f": 64.0,
+      "c": 96.0,
+      "na": 1800,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat74",
+    "name": "美式雙層培根起司堡套餐（大薯＋可樂）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "漢堡 1 個＋大薯 1 份＋可樂 500 ml（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "典型高熱量爽餐；當天其他餐吃清爽蛋白質＋大量青菜。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1380,
+      "p": 42.0,
+      "f": 68.0,
+      "c": 152.0,
+      "na": 1950,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat75",
+    "name": "麥當勞大麥克套餐（中薯＋中可樂）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "大麥克 1 個＋中薯＋中可樂（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "若飲料換無糖可樂或綠茶，可現省約 150 大卡。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1080,
+      "p": 31.0,
+      "f": 49.0,
+      "c": 132.0,
+      "na": 1380,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat76",
+    "name": "義式奶油培根蛋黃麵（大份）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 盤約 420 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "鮮奶油、起司與培根都很濃郁，吃完散步 20 分鐘很舒服。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 920,
+      "p": 30.0,
+      "f": 48.0,
+      "c": 92.0,
+      "na": 1250,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat77",
+    "name": "美式起司辣香腸披薩（3 大片）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "12 吋披薩 3 片（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "加一份生菜沙拉一起吃，血糖上升會平緩很多。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 960,
+      "p": 36.0,
+      "f": 42.0,
+      "c": 108.0,
+      "na": 1860,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat78",
+    "name": "日式濃厚豚骨拉麵（加叉燒與溏心蛋）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 碗含湯（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "鈉含量很高，湯留一半可以少很多負擔。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 890,
+      "p": 38.0,
+      "f": 44.0,
+      "c": 86.0,
+      "na": 2800,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat79",
+    "name": "日式炸豬排咖哩飯（大份）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "飯 280 g＋厚切豬排＋濃咖哩（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "飽足感極強，晚上通常不太會餓，順勢吃輕食就好。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1050,
+      "p": 36.0,
+      "f": 42.0,
+      "c": 132.0,
+      "na": 1520,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat80",
+    "name": "美式肋眼牛排佐蒜味奶油與薯條",
+    "place": "放縱餐",
+    "meal": [
+      "晚餐"
+    ],
+    "portion": "牛排 250 g＋奶油 15 g＋薯條 150 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "蛋白質超足的慶祝餐，油脂高所以放進放縱額度裡。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1220,
+      "p": 56.0,
+      "f": 86.0,
+      "c": 52.0,
+      "na": 1150,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat81",
+    "name": "炸魚薯條（大份）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "裹粉炸魚 2 塊＋粗薯條 200 g＋塔塔醬（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "塔塔醬一匙就將近 100 大卡，沾著吃別全拌進去。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1120,
+      "p": 34.0,
+      "f": 58.0,
+      "c": 116.0,
+      "na": 1450,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat82",
+    "name": "夜市蚵仔煎＋大腸包小腸",
+    "place": "放縱餐",
+    "meal": [
+      "晚餐",
+      "點心"
+    ],
+    "portion": "蚵仔煎 1 份＋大腸包小腸 1 組（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "台灣夜市經典雙重滿足；隔天記得多補鉀與蔬菜排鈉。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 980,
+      "p": 28.0,
+      "f": 46.0,
+      "c": 112.0,
+      "na": 1680,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat83",
+    "name": "麻辣鴨血豆腐鍋＋王子麵＋白飯",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 鍋含紅油與雙主食（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "雙澱粉＋紅油鍋底，爽度很高但隔天體重多半是水腫別慌。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1180,
+      "p": 40.0,
+      "f": 58.0,
+      "c": 124.0,
+      "na": 3200,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat84",
+    "name": "韓式燒肉吃到飽（一餐估算）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "五花肉、牛五花、泡菜、生菜與白飯（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "吃肉配生菜包起來，先吃瘦的再吃五花，爽度一樣高。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 1650,
+      "p": 72.0,
+      "f": 118.0,
+      "c": 74.0,
+      "na": 2400,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat85",
+    "name": "花生醬培根牛肉漢堡（大份）",
+    "place": "放縱餐",
+    "meal": [
+      "午餐",
+      "晚餐"
+    ],
+    "portion": "1 個約 320 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "花生醬與培根疊加起來非常罪惡但也很過癮。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 910,
+      "p": 40.0,
+      "f": 58.0,
+      "c": 56.0,
+      "na": 1340,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat86",
+    "name": "起司肉醬薯條（Loaded Fries）",
+    "place": "放縱餐",
+    "meal": [
+      "晚餐",
+      "點心"
+    ],
+    "portion": "1 大份約 350 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "很適合聚會分食當配菜。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 860,
+      "p": 22.0,
+      "f": 52.0,
+      "c": 78.0,
+      "na": 1420,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat87",
+    "name": "日式舒芙蕾鬆餅佐鮮奶油與楓糖",
+    "place": "放縱餐",
+    "meal": [
+      "點心"
+    ],
+    "portion": "2 大片含鮮奶油與糖漿（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "當下午茶吃的話，晚餐多補一份瘦肉蛋白質就好。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 740,
+      "p": 14.0,
+      "f": 36.0,
+      "c": 92.0,
+      "na": 480,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat88",
+    "name": "提拉米蘇蛋糕（大塊）",
+    "place": "放縱餐",
+    "meal": [
+      "點心"
+    ],
+    "portion": "1 大片約 160 g（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "馬斯卡彭起司與鮮奶油熱量集中，配黑咖啡超搭。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 580,
+      "p": 8.0,
+      "f": 40.0,
+      "c": 48.0,
+      "na": 210,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat89",
+    "name": "黑糖波霸厚鮮奶（大杯全糖）",
+    "place": "放縱餐",
+    "meal": [
+      "點心"
+    ],
+    "portion": "700 ml（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "一杯幾乎等於一頓便當的熱量，喝前先有心理準備就好。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 650,
+      "p": 10.0,
+      "f": 18.0,
+      "c": 112.0,
+      "na": 160,
+      "fib": null
+    }
+  },
+  {
+    "id": "eat90",
+    "name": "美式肉桂捲佐糖霜（大顆）",
+    "place": "放縱餐",
+    "meal": [
+      "早餐",
+      "點心"
+    ],
+    "portion": "1 大顆含糖霜（估）",
+    "conf": "est",
+    "src": "",
+    "tip": "高糖高油早餐炸彈，偶爾週末早晨享受一次。",
+    "warn": true,
+    "cheat": true,
+    "nu": {
+      "kcal": 680,
+      "p": 10.0,
+      "f": 30.0,
+      "c": 94.0,
+      "na": 560,
+      "fib": null
+    }
+  }
 ]
