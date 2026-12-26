@@ -235,8 +235,8 @@ const FACET = { /* inside a group any choice counts; between groups all must hol
 };
 const ONE = { time: { t: "總時間", o: [[10, "10 分內"], [15, "15 分內"], [30, "30 分內"]], ok: (o, v) => o.k === "x" || o.time <= v }, max: { t: "熱量上限（一份）", o: [[100, "100 大卡內"], [200, "200 大卡內"], [400, "400 大卡內"], [600, "600 大卡內"]], ok: (o, v) => o.nu.kcal <= v }, mink: { t: "熱量下限（放縱餐）", o: [[600, "600 大卡以上"], [800, "800 大卡以上"], [1000, "1,000 大卡以上"]], ok: (o, v) => o.nu.kcal >= v }, minp: { t: "蛋白質（一份）", o: [[10, "10 g 以上"], [20, "20 g 以上"], [30, "30 g 以上"]], ok: (o, v) => o.nu.p >= v } };
 const SORT = { "": "推薦（簡單、當季優先）", kcal: "熱量低到高", kcald: "熱量高到低", p: "蛋白質比例高到低", time: "時間短到長" };
-function match(o, f) {
-  if (o.cheat && o.place === "放縱餐" && !f.is.includes("cheat") && !f.place.includes("放縱餐")) return false;
+function match(o, f, ignoreCheatGate = false) {
+  if (!ignoreCheatGate && o.cheat && o.place === "放縱餐" && !f.is.includes("cheat") && !f.place.includes("放縱餐") && !f.mink && !(f.q && f.q.trim())) return false;
   if (f.kind && o.k !== f.kind) return false;
   if (o.k === "f" && (f.time || f.tool.length)) { if (!o.ways.some(w => (!w.tool || f.all || P().tools.includes(w.tool)) && (!f.time || w.time <= f.time) && (!f.tool.length || f.tool.includes(w.tool)))) return false; }
   for (const k in FACET) { const v = f[k], c = FACET[k]; if (!v.length) continue; if (c.and ? !v.every(x => c.has(o, x)) : !v.some(x => c.has(o, x))) return false; }
@@ -260,7 +260,7 @@ let FN = "Q", openMore = {};
 const base = n => n === "F" ? slotPool(F.slot, F.way) : ALL.filter(o => Q.all || isMine(o));
 function sFilter(n = FN) {
   FN = n; const f = reset(n), B = base(n), hit = B.filter(o => match(o, f)).length;
-  const row = (k, c, opts) => { const list = B.filter(o => match(o, { ...f, [k]: c.has && !c.and ? [] : c.has ? f[k] : 0 })), cs = opts.map(([v, t]) => { const on = c.has ? f[k].includes(v) : f[k] === v, g = { ...f, [k]: !c.has ? v : c.and ? uniq([...f[k], v]) : [v] }, m = list.reduce((a, o) => a + match(o, g), 0); return m || on ? `<button class="chip" data-act="flip" data-s="1" data-f="${n}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(t)}<small>${r0(m)}</small></button>` : ""; }).join(""); if (!cs) return ""; const h = `<div class="chips wrapr">${cs}</div>`; return c.more ? `<details data-k="${k}" ${openMore[k] || f[k].length ? "open" : ""}><summary>${c.t}</summary>${h}</details>` : `<h3>${c.t}</h3>${h}`; };
+  const row = (k, c, opts) => { const showCheat = k === "place" || k === "mink" || k === "is", list = B.filter(o => match(o, { ...f, [k]: c.has && !c.and ? [] : c.has ? f[k] : 0 }, showCheat)), cs = opts.map(([v, t]) => { const on = c.has ? f[k].includes(v) : f[k] === v, g = { ...f, [k]: !c.has ? v : c.and ? uniq([...f[k], v]) : [v] }, m = list.reduce((a, o) => a + match(o, g), 0); return m || on ? `<button class="chip" data-act="flip" data-s="1" data-f="${n}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(t)}<small>${r0(m)}</small></button>` : ""; }).join(""); if (!cs) return ""; const h = `<div class="chips wrapr">${cs}</div>`; return c.more ? `<details data-k="${k}" ${openMore[k] || f[k].length ? "open" : ""}><summary>${c.t}</summary>${h}</details>` : `<h3>${c.t}</h3>${h}`; };
   half(`<h2>篩選</h2><p class="sub">按鈕上的數字是選了之後會有幾個。</p>
   ${Object.entries(FACET).filter(([k, c]) => (!c.k || !f.kind || f.kind === c.k) && !(n === "F" && k === "meal")).map(([k, c]) => row(k, c, c.o())).join("")}
   ${Object.entries(ONE).map(([k, c]) => row(k, c, c.o)).join("")}
@@ -274,7 +274,7 @@ const jit = id => { let h = 7; for (const c of id + day) h = (h * 31 + c.charCod
 const rec = (o, ms) => (fresh(o, ms).length ? 1.6 : 0) + ({ 0: 2, 1: 2.2, 2: .9, 3: 0 }[o.e] ?? 1) + (L().fav.includes(o.id) ? 2 : 0) + jit(o.id) * 2;
 const rnd = a => a[Math.floor(Math.random() * a.length)], effMax = () => ({ easy: 1, mix: 2, any: 3 }[P().effort || "easy"]);
 /* everything that may stand on its own at this meal, eaten this way */
-const slotPool = (sl, way) => ALL.filter(o => o.meal?.includes(sl) && !o.warn && isMine(o) && (way === "any" || (way === "buy") === (o.k === "x")) && (way !== "bento" || (o.k === "r" ? o.bento.ok : o.carry)));
+const slotPool = (sl, way) => ALL.filter(o => o.meal?.includes(sl) && !o.warn && !o.cheat && isMine(o) && (way === "any" || (way === "buy") === (o.k === "x")) && (way !== "bento" || (o.k === "r" ? o.bento.ok : o.carry)));
 const LEAN = ["蛋", "豆製品", "肉", "海鮮"], CAP = { fruit: 2, nut: 1, dairy: 2 };
 function shelves(sl, way, f) { /* the slot's items sorted by the part they play on a plate */
   const a = slotPool(sl, way), snack = sl === "點心", sides = way === "buy" && !snack ? slotPool(sl, "cook") : a, ok = o => !f || match(o, f), e = effMax(), P0 = { all: a };
@@ -293,7 +293,7 @@ function plate(sl, g, sh, c, ms, given) { /* one meal: a main, plus vegetables a
   if (sl === "點心") {
     const order = ["fruit", "dairy", "nut", "snack"].filter(r => sh[r].length && (r === "snack" || may(r))).sort(() => Math.random() - .5);
     for (const r of order.slice(0, g > 220 ? 4 : 2)) { if (it.length && left < 45) break; const o = pick(sh[r].filter(o => o.nu.kcal <= left * 1.25 + 15), c, ms); left -= put(o); }
-    if (!it.length) put(pick(sh.rest || [...sh.fruit, ...sh.dairy, ...sh.snack], c, ms)); return it;
+    if (!it.length) put(pick(sh.rest || [...sh.fruit, ...sh.dairy, ...sh.nut, ...sh.snack], c, ms)); return it;
   }
   let m = given?.o, n = given?.n || 1;
   if (!m) for (let i = 0; i < 12; i++) { const o = pick(sh.main, c, ms); if (!o) continue; const egg = o.group === "蛋" || o.egg; if (egg && c.egg) continue; if (o.nu.kcal > g * 1.2 && i < 9) continue; m = o; break; }
@@ -329,7 +329,7 @@ function plan(d, slots, ways, f, given) {
   for (let k = 0; k < 420; k++) {
     const c = { used: new Set(c0.used), recent: c0.recent, n: { ...c0.n }, egg: c0.egg };
     const its = slots.map((s, i) => plate(s, goal * SHARE[s] / share, sh[i], c, ms, given[s])), a = add3({ k: 0, p: 0, na: 0, fib: 0, miss: 0 }, its.flat()), v = score(its, a, t2, goal, ms, c0);
-    if (its.every(x => x.length) && v > bs) { bs = v; best = its; }
+    if (its.some(x => x.length) && v > bs) { bs = v; best = its; }
   }
   if (best) for (let k = best.flat().reduce((a, i) => a + i.o.nu.kcal * i.n, 0), i = 0; k < goal * .95 && i < 12; i++) { /* big targets: more of the staple, then of the main */
     const x = best.flat().filter(i => !i.fixed && i.o.nu.kcal * .5 <= goal * 1.04 - k && (i.o.role === "starch" ? i.n < Math.min(3, i.o.max) : i.o.k === "r" && i.o.role === "main" ? i.n < (goal > 2300 ? 3 : 2) : goal > 2300 && i.o.role === "protein" && i.n < Math.min(3, i.o.max))).sort((a, b) => (b.o.role === "starch") - (a.o.role === "starch") || a.n - b.n)[0]; if (!x) break; x.n += .5; k += x.o.nu.kcal * .5;
@@ -383,7 +383,7 @@ function spin() {
 const byText = (a, q) => { const w = q.trim().toLowerCase(); if (!w) return a; const v = o => { const n = o.name.toLowerCase(), al = (o.alias || []).map(x => x.toLowerCase()); return (n === w ? 0 : al.includes(w) ? 1 : n.startsWith(w) ? 2 : n.includes(w) ? 3 : al.some(x => x.includes(w)) ? 4 : 6) + (o.k === "f" ? 0 : o.k === "r" ? .3 + o.e * .1 : .5); }; return a.map(o => [v(o), o]).sort((x, y) => x[0] - y[0]).map(x => x[1]); };
 function found() {
   let a = base("Q").filter(o => match(o, Q));
-  if (Q.sort === "kcal") a.sort((x, y) => x.nu.kcal - y.nu.kcal); else if (Q.sort === "kcald") a.sort((x, y) => y.nu.kcal - x.nu.kcal); else if (Q.sort === "p") a.sort((x, y) => (y.nu.p || 0) / (y.nu.kcal || 1e9) - (x.nu.p || 0) / (x.nu.kcal || 1e9)); else if (Q.sort === "time") a.sort((x, y) => (x.time || 0) - (y.time || 0)); else a = Q.q ? byText(a, Q.q) : byRec(a);
+  if (Q.sort === "kcal") a.sort((x, y) => x.nu.kcal - y.nu.kcal); else if (Q.sort === "kcald") a.sort((x, y) => y.nu.kcal - x.nu.kcal); else if (Q.sort === "p") a.sort((x, y) => (y.nu.p || 0) / (y.nu.kcal || 1e9) - (x.nu.p || 0) / (x.nu.kcal || 1e9)); else if (Q.sort === "time") a.sort((x, y) => (x.time ?? 9999) - (y.time ?? 9999)); else a = Q.q ? byText(a, Q.q) : byRec(a);
   return a;
 }
 const listHtml = a => a.slice(0, Q.n).map(card).join("") || `<p>沒有符合的。${chosen(Q).length ? "拿掉一個條件試試。" : "換個關鍵字試試，例如食材名。"}</p>`;
@@ -399,7 +399,7 @@ function vRecipes() {
   <div class="find"><input id="q" type="search" value="${esc(Q.q)}" aria-label="找食物" placeholder="水煮蛋、紅蘿蔔、雞胸 泰式"><button class="btn dark" data-act="filter" data-f="Q">篩選${c ? `（${c}）` : ""}</button></div></div></header><div class="wrap">
   <section style="padding-top:14px"><div class="seg" role="group" aria-label="類型">${Object.entries(KIND).map(([k, v]) => chip("q-kind", k, Q.kind === k, v)).join("")}</div>
   ${Q.kind === "f" ? `<div class="chips">${GROUPS.map(g => chip("flip", g, Q.group.includes(g), g, `data-f="Q" data-k="group"`)).join("")}</div>` : ""}
-  <div class="chips">${SHORT.filter(([k]) => Q.kind !== "x" || ["minp", "is"].includes(k)).map(([k, v, t]) => chip("flip", v, ONE[k] ? Q[k] === v : Q[k].includes(v), t, `data-f="Q" data-k="${k}"`)).join("")}<a class="chip" href="#fridge">冰箱有什麼</a></div>${tags(Q, "Q", ([k, v]) => k === "group" && Q.kind === "f" || SHORT.some(s => s[0] === k && s[1] === v))}</section>
+  <div class="chips">${SHORT.filter(([k, v]) => Q.kind !== "x" || (k === "minp" || (k === "is" && v !== "season"))).map(([k, v, t]) => chip("flip", v, ONE[k] ? Q[k] === v : Q[k].includes(v), t, `data-f="Q" data-k="${k}"`)).join("")}<a class="chip" href="#fridge">冰箱有什麼</a></div>${tags(Q, "Q", ([k, v]) => k === "group" && Q.kind === "f" || (Q.kind !== "x" || (k === "minp" || (k === "is" && v !== "season"))) && SHORT.some(s => s[0] === k && s[1] === v))}</section>
   <p class="sub" id="cnt">${cntHtml(a)}</p><div class="grid" id="list" style="margin-top:10px">${listHtml(a)}</div><div id="more">${more(a)}</div></div>`;
 }
 /* what can I make with what I have; seasonings and aromatics are assumed to be at home */
@@ -437,7 +437,7 @@ function sDish(id, sv) {
   const f = (v, un) => v == null ? "未標示" : `${r0(v)} ${un}`;
   full(`<div class="pic hero ${o.em && !o.ph ? "food" : ""}">${face(o)}${photo(o, 1)}</div>
   ${credit(o)}
-  <div class="in"><h2 style="font-size:30px">${esc(o.name)}</h2><p style="margin-top:6px">${esc(o.desc || o.tip || "")}</p><p class="sub">${small(o)}${o.k === "r" ? `・動手 ${o.active} 分・${EFF[o.e]}` : ""}</p>${o.k === "r" && fresh(o, months()).length ? `<p class="sub">用到${inTag()}的${esc(fresh(o, months()).join("、"))}</p>` : ""}
+  <div class="in"><h2 style="font-size:30px">${esc(o.name)}</h2>${o.desc ? `<p style="margin-top:6px">${esc(o.desc)}</p>` : ""}<p class="sub">${small(o)}${o.k === "r" ? `・動手 ${o.active} 分・${EFF[o.e]}` : ""}</p>${o.k === "r" && fresh(o, months()).length ? `<p class="sub">用到${inTag()}的${esc(fresh(o, months()).join("、"))}</p>` : ""}
   <div class="facts"><div class="k"><b>${r0(u.kcal)}</b>大卡／份</div><div><b>${f(u.p, "g")}</b>蛋白質</div><div><b>${f(u.f, "g")}</b>脂肪</div><div><b>${f(u.c, "g")}</b>碳水</div><div><b>${f(u.fib, "g")}</b>纖維</div><div><b>${f(u.na, "mg")}</b>鈉</div></div>
   ${addRow(o, slot)}
   ${o.k === "r" ? `<section class="row"><h2 class="grow">食材</h2><span class="stepper"><button data-act="sv" data-v="-1" aria-label="減一份">−</button><b>${view.sv} 份</b><button data-act="sv" data-v="1" aria-label="加一份">＋</button></span></section>
@@ -477,7 +477,7 @@ function fillWeek() {
     if (work && p.left && p.ways.午餐 === "bento" && prev && !peek(d, "午餐").length) { add(prev.id, "午餐", d, 1, 1); given = { 午餐: { o: prev, n: 1 } }; n++; }
     n += fill(d, SLOTS, work ? p.ways : { 早餐: "cook", 午餐: "cook", 晚餐: "cook" }, given);
   });
-  toast(n ? "排好了，不喜歡的點進去換掉" : "這週已經排滿了"); render();
+  toast(n ? "排好了，不喜歡的點進去換掉" : "已經排滿了，或條件太嚴找不到菜"); render();
 }
 
 /* ---------- me ---------- */
@@ -630,5 +630,5 @@ function boot2() { for (const [k, v] of byId) if (v.k === "u") byId.delete(k); f
   X.forEach(o => { o.k = "x"; o.e = 0; o.find = [o.name, o.place].join(" ").toLowerCase(); });
   ALL = [...D, ...R, ...X]; ALL.forEach(o => byId.set(o.id, o)); boot2();
   const h = location.hash.slice(1); if (VIEWS[h]) cur = h; render(false); connect();
-  if ("serviceWorker" in navigator && !window.claude && isSecureContext && !/^(localhost|127\.)/.test(location.hostname)) { const sw = navigator.serviceWorker, had = sw.controller; let rel = false; sw.register("sw.js", { updateViaCache: "none" }).then(r => { r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => { }); }); }).catch(() => { }); if (had) sw.addEventListener("controllerchange", () => { if (rel) return; rel = true; location.reload(); }); }
+  if ("serviceWorker" in navigator && !window.claude && isSecureContext && !/^(localhost|127\.)/.test(location.hostname)) { const sw = navigator.serviceWorker, had = sw.controller; let rel = false; const goRel = () => { if (rel || sheet.open || timers.length) return; rel = true; location.reload(); }; sw.register("sw.js", { updateViaCache: "none" }).then(r => { r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => { }); }); }).catch(() => { }); if (had) sw.addEventListener("controllerchange", goRel); }
 })();
