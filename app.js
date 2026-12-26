@@ -629,5 +629,5 @@ function boot2() { for (const [k, v] of byId) if (v.k === "u") byId.delete(k); f
   X.forEach(o => { o.k = "x"; o.e = 0; o.find = [o.name, o.place].join(" ").toLowerCase(); });
   ALL = [...D, ...R, ...X]; ALL.forEach(o => byId.set(o.id, o)); boot2();
   const h = location.hash.slice(1); if (VIEWS[h]) cur = h; render(false); connect();
-  if ("serviceWorker" in navigator && !window.claude && isSecureContext && !/^(localhost|127\.)/.test(location.hostname)) { const sw = navigator.serviceWorker, had = sw.controller; sw.register("sw.js").catch(() => { }); if (had) sw.addEventListener("controllerchange", () => { if ($("#fresh")) return; const b = document.createElement("button"); b.id = "fresh"; b.className = "tm"; b.dataset.act = "reload"; b.textContent = "有新版，按這裡更新"; document.body.append(b); }); }
+  if ("serviceWorker" in navigator && !window.claude && isSecureContext && !/^(localhost|127\.)/.test(location.hostname)) { const sw = navigator.serviceWorker, had = sw.controller; let rel = false; sw.register("sw.js", { updateViaCache: "none" }).then(r => { r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => { }); }); }).catch(() => { }); if (had) sw.addEventListener("controllerchange", () => { if (rel) return; rel = true; location.reload(); }); }
 })();
