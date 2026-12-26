@@ -1,4 +1,4 @@
-const V="ff0b31c6",PV="photos-d306dab4",SHELL=["./","index.html","style.css","app.js","data/recipes.json","data/eatout.json","data/foods.json","data/ingredients.json","manifest.webmanifest","icon-192.png"];
+const V="84be64fb",PV="photos-d306dab4",SHELL=["./","index.html","style.css","app.js","data/recipes.json","data/eatout.json","data/foods.json","data/ingredients.json","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open("app-"+V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))).then(()=>skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=="app-"+V&&n!==PV).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url);if(!/^https?:$/.test(u.protocol))return;const same=u.origin===location.origin,font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(!same&&!font)return;const p=(same&&u.pathname.includes("/photos/"))||font;
